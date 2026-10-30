@@ -1,0 +1,499 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% This is a (brief) model paper using the achemso class
+%% The document class accepts keyval options, which should include
+%% the target journal and optionally the manuscript type. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[journal=jacsat,manuscript=article]{achemso}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Place any additional packages needed here.  Only include packages
+%% which are essential, to avoid problems later. Do NOT use any
+%% packages which require e-TeX (for example etoolbox): the e-TeX
+%% extensions are not currently available on the ACS conversion
+%% servers.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[version=3]{mhchem} % Formula subscripts using \ce{}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{comment}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% If issues arise when submitting your manuscript, you may want to
+%% un-comment the next line.  This provides information on the
+%% version of every file you have used.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%\listfiles
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Place any additional macros here.  Please use \newcommand* where
+%% possible, and avoid layout-changing http://157.181.240.65/macros (which are not used
+%% when typesetting).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand*\mycommand[1]{\texttt{\emph{#1}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Meta-data block
+%% ---------------
+%% Each author should be given as a separate \author command.
+%%
+%% Corresponding authors should have an e-mail given after the author
+%% name as an \email command. Phone and fax numbers can be given
+%% using \phone and \fax, respectively; this information is optional.
+%%
+%% The affiliation of authors is given after the authors; each
+%% \affiliation command applies to all preceding authors not already
+%% assigned an affiliation.
+%%
+%% The affiliation takes an option argument for the short name.  This
+%% will typically be something like "University of Somewhere".
+%%
+%% The \altaffiliation macro should be used for new address, etc.
+%% On the other hand, \alsoaffiliation is used on a per author basis
+%% when authors are associated with multiple institutions.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\author{N. N.}
+\affiliation[]{Affiliation}
+\alsoaffiliation[]{Also Affiliation}
+\author{O. H. Samuli Ollila}
+\email{samuli.ollila@vtt.fi}
+\affiliation[VTT]{VTT Technical Research Centre of Finland, 02044 Espoo, Finland}
+\alsoaffiliation[UoH]{Institute of Biotechnology, University of Helsinki, 00014 Helsinki, Finland}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The document title should be given as usual. Some journals require
+%% a running title from the author: this should be supplied as an
+%% optional argument to \title.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title[An \textsf{achemso} demo]
+  {FAIRMD proteins databank}%\footnote{A footnote for the title}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Some journals require a list of abbreviations or keywords to be
+%% supplied. These should be set up here, and will be printed after
+%% the title and author information, if needed.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\abbreviations{IR,NMR,UV}
+\keywords{American Chemical Society, \LaTeX}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The manuscript does not need to include \maketitle, which is
+%% executed automatically.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The "tocentry" environment can be used to create an entry for the
+%% graphical table of contents. It is given here as some journals
+%% require that it is printed as part of the abstract page. It will
+%% be automatically moved as appropriate.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\begin{tocentry}
+
+%Some journals require a graphical entry for the Table of Contents.
+%This should be laid out ``print ready'' so that the sizing of the
+%text is correct.
+
+%Inside the \texttt{tocentry} environment, the font used is Helvetica
+%8\,pt, as required by \emph{Journal of the American Chemical
+%Society}.
+
+%The surrounding frame is 9\,cm by 3.5\,cm, which is the maximum
+%permitted for  \emph{Journal of the American Chemical Society}
+%graphical table of content entries. The box will not resize if the
+%content is too big: instead it will overflow the edge of the box.
+
+%This box and the associated title will always be printed on a
+%separate page at the end of the document.
+
+%\end{tocentry}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The abstract environment will automatically gobble the contents
+%% if an abstract is not used by the target journal.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{abstract}
+  
+\end{abstract}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Start the main part of the manuscript here.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+Recent breakthroughs in machine learning models predicting protein folding and interactions~\cite{??} are enabled by the community built open access databanks.
+Particularly Protein Databank~\cite{??} is an essential resource because it contains 3D structures of proteins determined based on experimental data.
+This data has enabled training of machine learning models that are able to predict proteins structures and interactions with unprecedented accuracy~\cite{??},
+which have outstanding potential applications that have potential to revolutionaze wide range of field from medicine to material science~\cite{??}. 
+While this demonsrates the immersive value of the PDB collected by community effort over decades, it also underlines the importance for such resources
+also for other systems that are beyond the scope of static 3D structures in PDB, such as intrinsically disordered proteins (IDPs), lipids and sugars. 
+
+Main challenge in construction of similar resources for other biomolecules than folded proteins is the lack of well established methods for their detailed
+characterization. In contrast to folded folded proteins, these molecules cannot be described by static atomic coordinates, but they often sample wide range
+conformations according to Bolztmann distribution. Robust experimental determination of such ensembles requires vast amount of accurate and high resolution data,
+which is typically not available. Promising and widely used approach is to perform atomistic resolution molecular dynamics (MD) simulations,
+compare these against experimental data and then use the simulations to interpret the ensembles, either directly or after reweighting or selection methods~\cite{??}.
+Advantages of this approach are that the MD simulations provide, in principle, physically reasonable ensembles and that the same model can be simultaneously
+directly compared to different experimental techniques including also dynamic information~\cite{??}. This approach should filter out more unrealistic
+solutions than separate comparisons to individual experimental datasets. However, inaccuracies in underlying physical models (force fields) and challenges
+in sufficient sampling times in simulations still pose challenges in this approach.
+
+Several initiatives to make MD simulation data accessible for machine learning and other data upcycling applications have been recently emerged for proteins~\cite{??},
+lipids~\cite{??} and other molecules~\cite{??}. On the other hand, protein ensemble databank (PED) provides IDP ensembles resolved with wide
+range of techniques~\cite{??}. However, most of these do not define the quality of deposited ensembles of simulations against experiments, which would
+be crucial for many applications and further finetuning to resolve the most realistic ensembles.
+
+Only databank offering quantitative quality measure for biomolecular simulations is the NMRlipids databank and its updated version, FAIRMD lipids databanks, where
+qualities of lipid bilayer simulations are determined against C-H bond order parameters from NMR experiments and form factors from small angle x-ray scattering~\cite{??}.
+
+Here, we present the FAIRMD proteins databank, which is constructed by following the original NMRlipids databank philosophy.
+It is an overlay databank providing quantitative quality evaluation and programmatic access for molecular dynamics simulation trajectories. 
+While the databank provides the automatic analysis and quality evaluation protocols for any proteins simulated in solution,
+the main focus in on disordered proteins whose ensembles are poorly understood, and for which MD simulations typically have poor performance and
+commonly accepted quality evaluation protocols are yet to be established. We define a quantitative quality evaluation protocol for
+MD simulations of disordered proteins based on NMR spin relaxation rates, chemical shifts and SAXS data. Furthermore, we demonstrate
+data driven applications for IDP ensemble characterization.
+
+We believe that our work paves the way for more robust characterization of IDP ensembles and provides valuable information on the current
+accuracy of our understanding and modeling capabilities if IDPs. This paves the way to more accurate ensemble determination methods and models
+for IDPs that can contribute to wide range of fields, from fundamental biology to biomedicine, biotechonolgy and material science.
+
+
+
+
+
+\section{Results and discussion}
+
+\subsection{Databank content}
+The databank in built utilizing the overlay architecture of the NMRlipids databank developed for lipid bilayers.
+Simulation trajectories are stored in publicly available repositories such as Zenodo, whereas the core databank
+is a git repository with essential metadata enabling analyses of simulations. 
+For each simulations, backbone orientational correlation maps, contact maps, distance maps, SAXS scattering intensities,
+$^{15}$N spin relaxation rates, chemical shifts and quality evaluation metrics are automatically calculated.
+Furthermore, each simulation is connected to Uniprot and PDB entries with closely matching sequences.
+List of proteins in Uniprot that are currently available from databank are shown in Fig.~\ref{fgr:systems}.
+
+\begin{figure}
+  \includegraphics[width=\textwidth]{figures/systems.pdf}
+  \caption{Uniprot numbers with simulations and experimental evaluation available.}
+  \label{fgr:systems}
+\end{figure}
+
+Databank currently contains 445 simulations of proteins with different force fields (force field distribution given in Fig.~\ref{fgr:systems}).
+Sequence lengths vary between roughly 10 and 150 residues.
+
+In addition to simulations, databank contains experimental spin relaxation rates, chemical shifts and SAXS intensities
+automatically fetched from BMRB, SASDB and manually collected from literature.
+
+
+\begin{comment}
+
+\begin{tabularx}{\textwidth}{l X X c c c c}
+\toprule
+UniProt ID & Protein name & System IDs & Similarity (\%) & Chemical shift & SAXS & Spin relaxation \\
+\midrule
+
+P37840.1 &
+Alpha-synuclein &
+\makecell[l]{53, 104, 106, 57, 61, 62, 63, 66, 110, 112,\\
+71, 115, 116, 120, 125, 87, 102} &
+100.00 & Yes & Yes & Yes \\
+
+P37377.1 &
+Alpha-synuclein [Rattus norvegicus] &
+\makecell[l]{103, 109, 65, 73, 74, 113, 114, 118, 123, 88,\\
+89, 90} &
+100.00 & Yes & Yes & Yes \\
+
+P37377.1 &
+Alpha-synuclein [Rattus norvegicus] &
+\makecell[l]{52, 105, 111, 69, 76, 117, 77, 81, 119, 86,\\
+91, 92, 93} &
+99.29 & Yes & Yes & Yes \\
+
+A0A2R2JFW7.1 &
+Arginase [Glaciozyma antarctica PI12] &
+\makecell[l]{327, 329, 330, 333, 338, 340, 341, 344, 346, 347,\\
+348, 350, 354, 356, 357, 361} &
+100.00 & No & No & No \\
+
+P0DP23.1 &
+Calmodulin (multi-species homologs) &
+\makecell[l]{191, 192, 194, 196, 198, 199, 203, 205, 208, 209,\\
+210, 211, 212, 213, 215, 216, 219, 220, 222, 224} &
+100.00 & Yes & No & Yes \\
+
+I6YA32.1 &
+Cell wall hydrolase ChiZ [Mycobacterium tuberculosis H37Rv] &
+\makecell[l]{178, 156, 7, 11, 158, 12, 161, 18, 19, 22, 24,\\
+163, 166, 28, 167, 168, 36, 172, 41} &
+100.00 & No & Yes & Yes \\
+
+I6YA32.1 &
+Cell wall hydrolase ChiZ [Mycobacterium tuberculosis H37Rv] &
+\makecell[l]{152, 2, 3, 4, 154, 155, 6, 157, 10, 159, 160,\\
+16, 20, 162, 164, 165, 100, 32, 169, 170, 33, 34, 35, 171, 173, 174} &
+95.31 & No & Yes & Yes \\
+
+Q49AH0.2 &
+Cerebral dopamine neurotrophic factor &
+\makecell[l]{323, 328, 288, 331, 332, 289, 290, 299, 339, 342,\\
+345, 349, 351, 359, 313, 363, 367, 291} &
+100.00 & Yes & No & Yes \\
+
+Q05917.2 &
+Homeobox protein engrailed-2 &
+\makecell[l]{410, 415, 416, 417, 405, 406, 411, 418, 407, 419,\\
+420, 421, 422, 412, 408, 423, 424, 425, 409, 413} &
+100.00 & Yes & No & Yes \\
+
+Q15046.3 &
+Lysine--tRNA ligase &
+\makecell[l]{138, 139, 141, 8, 9, 17, 146, 26, 147, 121, 124,\\
+38, 148, 126, 39, 40, 127} &
+100.00 & No & No & Yes \\
+
+Q15046.3 &
+Lysine--tRNA ligase &
+\makecell[l]{1, 140, 142, 143, 144, 5, 107, 108, 13, 14, 15,\\
+145, 21, 23, 25, 99, 27, 30, 31, 122, 37, 177} &
+98.61 & No & No & Yes \\
+
+P0C5H9.1 &
+Mesencephalic astrocyte-derived neurotrophic factor &
+\makecell[l]{390, 391, 394, 395, 396, 397, 386, 381, 382,\\
+399, 387, 401, 384} &
+100.00 & No & No & No \\
+
+P0C5H9.1 &
+Mesencephalic astrocyte-derived neurotrophic factor &
+\makecell[l]{380, 392, 393, 385, 398, 383, 400} &
+98.73 & No & No & No \\
+
+O25899.1 &
+Protein TonB [Helicobacter pylori 26695] &
+218 &
+100.00 & No & No & No \\
+
+O25899.1 &
+Protein TonB [Helicobacter pylori 26695] &
+\makecell[l]{241, 251, 236, 252, 243, 237, 253, 254, 242, 255,\\
+238, 256, 239, 257, 258, 259, 244, 245, 240, 247} &
+96.74 & No & No & No \\
+
+Q99109.1 &
+Repellent protein 1 &
+\makecell[l]{285, 277, 284, 280, 281, 286, 278, 282, 283} &
+68.18 & No & No & No \\
+
+P19837.3 &
+Spidroin-1 &
+\makecell[l]{324, 293, 294, 325, 295, 326, 296, 297, 298, 334,\\
+335, 336, 337, 300, 301, 343, 302, 303, 304, 352, 305, 306, 355, 308, 309, 310, 358, 311, 360, 312, 362, 365,\\
+366, 368, 369, 370} &
+91.18 & No & No & No \\
+
+P60877.1 &
+Synaptosomal-associated protein 25 &
+\makecell[l]{431, 432, 435} &
+98.06 & No & No & No \\
+
+P60877.1 &
+Synaptosomal-associated protein 25 &
+\makecell[l]{429, 430, 433, 434} &
+97.57 & No & No & No \\
+
+P18475.2 &
+Tyrosine-protein kinase receptor torso &
+\makecell[l]{265, 266, 267, 268} &
+71.43 & No & No & No \\
+
+Q6P5W5.4 &
+Zinc transporter ZIP4 &
+\makecell[l]{54, 60, 64, 68, 79, 80, 84, 85} &
+100.00 & Yes & No & Yes \\
+
+Q6P5W5.4 &
+Zinc transporter ZIP4 &
+\makecell[l]{55, 56, 58, 59, 67, 70, 72, 75, 78, 82, 179, 83} &
+88.46 & Yes & No & Yes \\
+
+\bottomrule
+\end{tabularx}
+
+\end{comment}
+
+
+\subsection{Quality evaluation}
+Each simulation is automatically connected to experimental data from proteins with the sequence similarity higher than ??. Quality of connected simulations is then evaluated based on the differences between experiments and simulations for NMR spin relaxation rates, NMR chemical shifts, and SAXS intensities. These experimental observables are selected because they are available for wide range of proteins, and provide sensitivity to different features in the conformational ensemble and dynamics. For spin relaxation rates and chemical shifts, the differences are first calculated per residue and then related to the accuracies that would be expected to be reached for a perfect simulation for the given variable. For chemical shifts, these values are taken from the estimation of accuracies reported in SPARTA publication~\cite{??}. For spin relaxation rates, these are taken from the simulation of a folded protein performed with a force field providing stable structures and water model with correct viscosity~\cite{??}. For SAXS data, quality is evaluated based on $\chi^2$ between experiments and simulations.
+
+Figure \ref{fgr:best_worst} shows the best and worst ranked simulations.
+
+\begin{figure}
+  \includegraphics[width=\textwidth]{figures/best_worst.pdf}
+  \caption{An example figure}
+  \label{fgr:best_worst}
+\end{figure}
+
+
+Average quality of different force fields and average qualities of each residue in them are shown in Fig.~\ref{fig:residue_quality}. Based on spin relaxation data, simulations with Amber99SBws and Amber03ws force field provide on average best agreement with experiments for unfolded and partially folded proteins, while Amber99SB-disp and CHARMM perform least well. However, this cannot be generalized for all proteins.  For example, ...
+For folded proteins, spin relaxation comparison does not provide significant differences between simulation qualities with the exception of simulations with TIP3P water that have too fast dynamics, and therefore incorrect spin relaxtion times, due to incorrect water viscosity~\cite{ollila18}. For chemical shift comparison, clear trends in average force field qualities are not observed. Overall, the relative disagreements with experiments in chemical shifts are significantly smaller than in spin relaxation times.
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=\linewidth]{figures/residue_quality.pdf}
+    \caption{Caption}
+    \label{fig:residue_quality}    
+\end{figure*}
+
+The correlations between different quality metrics for different systems are shown in Fig.~\ref{fig:quality_correlations}. The results reveal imperfect correlations between different quality metrics used, demonstrating the orthogonality of the selected metrics. SAXS is mainly senstitive to the overall dimensions of the protein whereas chemical shifts to the local dihedral distributions in the vicinity of the atom where the signal is retrieved. Backbone $^{15}$N spin relaxation rates sense the N-H bond dynamic but this dynamics seems to be sensitive to the conformational ensembles and backbone rigidity~\cite{malm26,manzari26,??}.
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=\linewidth]{figures/quality_correlations.pdf}
+    \caption{Caption}
+    \label{fig:quality_correlations}    
+\end{figure*}
+
+
+\subsection{Quality Ranking of Protein Simulations Against Experiment}
+The quality evaluation metrics enables ranking of simulations of a given protein that helps finding the best simulation models for applications. 
+
+For example, Figure ?? shows the best simulations for C-terminal domain of TonB, alphasynuclein, and SNAP25 protein.
+
+\subsection{Classifying proteins}
+The proteins in databank are first manually classified to folded, partially folded and unfolded.
+
+Figure~\ref{fig:clustering_backbone} shows the classification of multidomain and unfolded proteins based on backbone orientational correlation matrices. The clusters are ordered in the figure according to the average strenghts of correlation matrices. In the multi-domain protein case, systems with most positive correlation are put into the same cluster 15. In the case of unfolded proteins, the systems with least correlations and mostly positivite correlations are put into own clusters, 1 and 20 respectively. Also occurance of different clusters in simulations with different force fields (Fig.~\ref{fig:clustering_backbone} C and D) for different proteins (Figure~\ref{fig:clustering_backbone} E and F) are shown. 
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\linewidth]{figures/clusterin_backbone.pdf}
+    \caption{Caption}
+    \label{fig:clustering_backbone}
+\end{figure}
+
+The previously observed trend is observed in the dependence of results on force fields and protein sequence~\cite{malm2026}: the CHARMM36 and AMBER99SB-DISP predict more correlated structures than other force fiels, yet DESAMBER being slightly more correlated than AMBER99SBWS and AMBER03WS. The results seem to depend more on force field than sequence. 
+
+
+\section{Conclusions}
+
+\section{Methods}
+
+\subsection{Databank structure}
+
+Proteins are described in COMPOSITION fields in README.yaml files 
+
+\subsection{Analysis of simulations}
+Analyses of backbone orientational correlation maps, contact maps, distance maps, SAXS scattering intensities,
+$^{15}$N spin relaxation rates are adapted from a previous publication~\cite{??}.
+
+Chemical shifts are calculated with SPARTA~\cite{??}.
+
+\subsection{Experimental data}
+Spin relaxation rates and chemical shifts and related metadata are automatically fetched from BMRB for all proteins with ???.
+In addition, some relevant data from literature are manually entered.
+
+SAXS data from articles and SASDB~\cite{??} are manually entered.
+
+\subsection{Combining simulations and experiments}
+
+\subsection{Quality evaluation}
+Quality of each simulation is evaluated againts experimental NMR chemical shift, SAXS and NMR spin relaxation data.
+
+Spin relaxation times were calculated from each simulation as described previously~\cite{ollila18,sandelin25,malm26}.
+Qualities for each spin relaxation rates (SR = $R_1$, $R_2$ or hetNOE) were calculated as
+\begin{equation}
+    \mathrm{SR_q} = \frac{\mathrm{SR_{sim}} - \mathrm{SR_{exp}}}{\mathrm{SR_{rmsd}}},
+\end{equation}
+where accuracies of ${\mathrm{SR_{rmsd}}}$ estimated from the root mean square deviation between simulation and experiment for a folded protein simulated with a water model having correct viscosity and a well-validated force field for folded proteins ($\mathrm{SR_{rmsd}}[R_1]$ = 0.18, $\mathrm{SR_{rmsd}}[R_2]$ = 3.8, $\mathrm{SR_{rmsd}}$[hetNOE]=0.1) ~\cite{ollila2018rotational}. This provides a rough upper bound for the simulation-experiment discrepancy when the protein structure and water viscosity are both realistic.
+
+Chemical shifts were calculated from simulations using SPARTA+ algorithm~\cite{Shen2010} that is commonly used to calculate chemical shifts for simulation quality evaluation~\cite{robustelli2018developing,crehuet19}. Snapshots between 100\,ns were used.
+Quality of chemical shifts predicted by simulations for each residue, $CS_q$, were calculated from the difference with experiments with respect to the accuracy of SPARTA+ calculation reported in the original publication~\cite{Shen2010}
+\begin{equation}
+    \mathrm{CS_q} = \frac{\delta_{\mathrm{sim}} - \delta_{\mathrm{exp}}}{\delta_{\mathrm{rmsd}}},
+\end{equation}
+where atom specific SPARTA+ accuracies for coil regions are
+$\delta_{\mathrm{rmsd}}[\mathrm{C}]$ = 1.5,
+$\delta_{\mathrm{rmsd}}[\mathrm{C}_{\alpha}]$ = 1.0,
+$\delta_{\mathrm{rmsd}}[\mathrm{C}_{\beta}]$ = 1.3,
+$\delta_{\mathrm{rmsd}}[\mathrm{H}_{\mathrm{N}}]$ = 0.55,
+$\delta_{\mathrm{rmsd}}[\mathrm{H}_{\alpha}]$ = 0.3, and
+$\delta_{\mathrm{rmsd}}[\mathrm{N}]$ = 2.5 ppm. 
+
+
+For spin relaxation rates and chemical shifts, quality evaluation values less than 1 indicate agreement with experimental observations. For clarity in visualization, the color scale is limited to values between 1 and 3.
+
+To calculate SAXS intensities, snapshots between 1000 frames were first extracted from MD simulation trajectories in pdb format. SAXS intensities were then calculated from each snapshot using CRYSOL~\cite{franke17} and averaged over the trajectory. The averaged profiles were then fitted to the experimental data by applying a global scale and vertical offset by minimizing the chi-squared objective function:
+\begin{align}
+\chi^2 = \sum_q \frac{\left( I_{\text{exp}}(q) - [s \cdot I_{\text{sim}}(q) + o] \right)^2}{I_{\text{exp}}(q)}, 
+\end{align}
+where \( s \) is a scaling factor and \( o \) is an additive offset. Optimization was performed using the \texttt{scipy.optimize.minimize} function in Python, with bounded constraints on both parameters. Qualities of scattering curves were then evaluated using the root-mean-square relative error (RMSRE) as:
+\begin{align}
+\text{RMSRE} = \sqrt{ \frac{1}{N} \sum_{q} \left( \frac{I_{\text{sim}}(q) - I_{\text{exp}}(q)}{I_{\text{exp}}(q)} \right)^2 },    
+\end{align}
+where \( I_{\text{sim}}(q) \) and \( I_{\text{exp}}(q) \) are the simulated and experimental intensities at each scattering vector \( q \), respectively, and \( N \) is the number of data points. For quality evaluation, the BIFT was for used to make error bars compatible and the $\chi^2$ between simulations and experiments were used.
+
+
+
+
+
+
+
+%Adding notes to tables can be complicated.  Perhaps the easiest
+%method is to generate these using the basic
+%\texttt{\textbackslash textsuperscript} and
+%\texttt{\textbackslash emph} macros, as illustrated (Table~\ref{tbl:notes}).
+%\begin{table}
+%  \caption{A table with notes}
+%  \label{tbl:notes}
+%  \begin{tabular}{ll}
+%    \hline
+%    Header one                            & Header two \\
+%    \hline
+%    Entry one\textsuperscript{\emph{a}}   & Entry two  \\
+%    Entry three\textsuperscript{\emph{b}} & Entry four \\
+%    \hline
+%  \end{tabular}
+
+%  \textsuperscript{\emph{a}} Some text;
+%  \textsuperscript{\emph{b}} Some more text.
+%\end{table}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The "Acknowledgement" section can be given in all manuscript
+%% classes.  This should be given within the "acknowledgement"
+%% environment, which will make the correct section or running title.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{acknowledgement}
+
+Please use ``The authors thank \ldots'' rather than ``The
+authors would like to thank \ldots''.
+
+The author thanks Mats Dahlgren for version one of \textsf{achemso},
+and Donald Arseneau for the code taken from \textsf{cite} to move
+citations after punctuation. Many users have provided feedback on the
+class, which is reflected in all of the different demonstrations
+shown in this document.
+
+\end{acknowledgement}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The same is true for Supporting Information, which should use the
+%% suppinfo environment.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{suppinfo}
+
+This will usually read something like: ``Experimental procedures and
+characterization data for all new compounds. The class will
+automatically add a sentence pointing to the information on-line:
+
+\end{suppinfo}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The appropriate \bibliography command should be placed here.
+%% Notice that the class file automatically sets \bibliographystyle
+%% and also names the section correctly.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliography{achemso-bib}
+
+\end{document}
