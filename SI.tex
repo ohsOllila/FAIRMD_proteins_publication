@@ -1,0 +1,96 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Supporting Information for the FAIRMD proteins databank manuscript.
+%%
+%% This file is a separate document with its own PDF. Cross-references
+%% between it and the main text (manusript.tex) are resolved with the
+%% xr package: \ref and \label work in both directions. The latexmkrc
+%% in this folder compiles whichever of the two documents is out of
+%% date, so that the .aux files the references are read from stay
+%% current. Compile with:  latexmk -pdf SI
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[journal=jacsat,manuscript=article]{achemso}
+
+\usepackage[version=3]{mhchem}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{comment}
+\usepackage{graphicx}
+\usepackage{siunitx}
+\usepackage{xr}
+\usepackage{hyperref}
+
+\newcommand*\mycommand[1]{\texttt{\emph{#1}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Cross-referencing to the main text.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeatletter
+\newcommand*{\addFileDependency}[1]{% argument=file name and extension
+  \typeout{(#1)}
+  \@addtofilelist{#1}
+  \IfFileExists{#1}{}{\typeout{No file #1.}}
+}
+\makeatother
+
+\newcommand*{\myexternaldocument}[1]{%
+    \externaldocument{#1}%
+    \addFileDependency{#1.tex}%
+    \addFileDependency{#1.aux}%
+}
+
+\myexternaldocument{manusript}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% S-prefixed numbering, so that references from the main text come
+%% out as Fig. S1, Table S1, Eq. S1.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\renewcommand{\thetable}{S\arabic{table}}%
+\renewcommand{\thefigure}{S\arabic{figure}}%
+\renewcommand{\thesection}{S\arabic{section}}%
+\renewcommand{\thepage}{S\arabic{page}}%
+\renewcommand{\theequation}{S\arabic{equation}}%
+
+\author{N. N.}
+\affiliation[]{Affiliation}
+\alsoaffiliation[]{Also Affiliation}
+\author{O. H. Samuli Ollila}
+\email{samuli.ollila@vtt.fi}
+\affiliation[VTT]{VTT Technical Research Centre of Finland, 02044 Espoo, Finland}
+\alsoaffiliation[UoH]{Institute of Biotechnology, University of Helsinki, 00014 Helsinki, Finland}
+
+\title{Supporting Information: FAIRMD proteins databank}
+
+\begin{document}
+
+\pagebreak
+\section{Lowest ranking simulations for proteins in Fig.~\ref{fig:best_ensemble_examples} in the main text}
+
+%The simulations with the poorest agreement with experimental spin relaxation data are shown in Fig.~\ref{fig:worst_ensemble_examples} for the same proteins as in Fig.~\ref{fig:best_ensemble_examples} of the main text. The ranking separates simulations whose conformational ensembles differ qualitatively, while the agreement with chemical shifts changes much less than the agreement with spin relaxation data.
+
+\begin{figure*}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_worst5_proteins.pdf}
+    \caption{Conformational ensembles and agreement with experiment for the lowest ranking simulations of the proteins shown in     Fig.~\ref{fig:best_ensemble_examples} in the main text. 
+        \textbf{A} Snapshots of every 2000th frame of the trajectory, superimposed by least-squares fitting of the protein (rotation and translation) and rendered in a common orientation.
+        \textbf{B} Backbone orientational correlations maps
+        \textbf{C, D} Quality of chemical shifts and backbone $^{15}$N spin-relaxation rates (R$_1$, R$_2$, heteronuclear NOE) againts experiments: 1.0 means agreement within experimental error, larger values mean disagreement. The colour scale is capped at 3.0 and grey marks residues with no experimental value.
+        \textbf{E} SAXS intensities compared between simulation and experiment.   
+    }
+    \label{fig:worst_ensemble_examples}
+\end{figure*}
+
+\pagebreak
+\section{Prevalence of simulations in unfolded protein classes}
+
+\begin{figure*}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{figures/class_prevalence_heatmaps.pdf}
+    \caption{Prevalence of simulations in unfolded protein classes.
+        \textbf{A} Force fields, ordered by decreasing prevalence of the random-coil state.
+        Force fields sampling fewer than three distinct sequences are omitted.
+        \textbf{B} Proteins with at least five simulations, covering
+    }
+    \label{fig:class_prevalence}
+\end{figure*}
+
+\end{document}

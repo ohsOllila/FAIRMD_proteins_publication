@@ -15,6 +15,33 @@
 \usepackage[version=3]{mhchem} % Formula subscripts using \ce{}
 \usepackage{longtable}
 \usepackage{booktabs}
+\usepackage{comment}
+\usepackage{hyperref}
+\usepackage{siunitx}
+\usepackage{xr}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Cross-referencing to the Supporting Information (SI.tex), which is
+%% compiled as a separate document. \ref to a label defined there (for
+%% example Fig. S1) resolves through SI.aux; the latexmkrc in this
+%% folder keeps that file up to date by compiling SI whenever it is
+%% out of date.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeatletter
+\newcommand*{\addFileDependency}[1]{% argument=file name and extension
+  \typeout{(#1)}
+  \@addtofilelist{#1}
+  \IfFileExists{#1}{}{\typeout{No file #1.}}
+}
+\makeatother
+
+\newcommand*{\myexternaldocument}[1]{%
+    \externaldocument{#1}%
+    \addFileDependency{#1.tex}%
+    \addFileDependency{#1.aux}%
+}
+
+\myexternaldocument{SI}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% If issues arise when submitting your manuscript, you may want to
@@ -50,29 +77,13 @@
 %% On the other hand, \alsoaffiliation is used on a per author basis
 %% when authors are associated with multiple institutions.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\author{Andrew N. Other}
-\altaffiliation{A shared footnote}
-\author{Fred T. Secondauthor}
-\altaffiliation{Current address: Some other place, Othert\"own,
-Germany}
-\author{I. Ken Groupleader}
-\altaffiliation{A shared footnote}
-\email{i.k.groupleader@unknown.uu}
-\phone{+123 (0)123 4445556}
-\fax{+123 (0)123 4445557}
-\affiliation[Unknown University]
-{Department of Chemistry, Unknown University, Unknown Town}
-\alsoaffiliation[Second University]
-{Department of Chemistry, Second University, Nearby Town}
-\author{Susanne K. Laborator}
-\email{s.k.laborator@bigpharma.co}
-\affiliation[BigPharma]
-{Lead Discovery, BigPharma, Big Town, USA}
-\author{Kay T. Finally}
-\affiliation[Unknown University]
-{Department of Chemistry, Unknown University, Unknown Town}
-\alsoaffiliation[Second University]
-{Department of Chemistry, Second University, Nearby Town}
+\author{N. N.}
+\affiliation[]{Affiliation}
+\alsoaffiliation[]{Also Affiliation}
+\author{O. H. Samuli Ollila}
+\email{samuli.ollila@vtt.fi}
+\affiliation[VTT]{VTT Technical Research Centre of Finland, 02044 Espoo, Finland}
+\alsoaffiliation[UoH]{Institute of Biotechnology, University of Helsinki, 00014 Helsinki, Finland}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% The document title should be given as usual. Some journals require
@@ -102,85 +113,51 @@ Germany}
 %% require that it is printed as part of the abstract page. It will
 %% be automatically moved as appropriate.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{tocentry}
+%\begin{tocentry}
 
-Some journals require a graphical entry for the Table of Contents.
-This should be laid out ``print ready'' so that the sizing of the
-text is correct.
+%Some journals require a graphical entry for the Table of Contents.
+%This should be laid out ``print ready'' so that the sizing of the
+%text is correct.
 
-Inside the \texttt{tocentry} environment, the font used is Helvetica
-8\,pt, as required by \emph{Journal of the American Chemical
-Society}.
+%Inside the \texttt{tocentry} environment, the font used is Helvetica
+%8\,pt, as required by \emph{Journal of the American Chemical
+%Society}.
 
-The surrounding frame is 9\,cm by 3.5\,cm, which is the maximum
-permitted for  \emph{Journal of the American Chemical Society}
-graphical table of content entries. The box will not resize if the
-content is too big: instead it will overflow the edge of the box.
+%The surrounding frame is 9\,cm by 3.5\,cm, which is the maximum
+%permitted for  \emph{Journal of the American Chemical Society}
+%graphical table of content entries. The box will not resize if the
+%content is too big: instead it will overflow the edge of the box.
 
-This box and the associated title will always be printed on a
-separate page at the end of the document.
+%This box and the associated title will always be printed on a
+%separate page at the end of the document.
 
-\end{tocentry}
+%\end{tocentry}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% The abstract environment will automatically gobble the contents
 %% if an abstract is not used by the target journal.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{abstract}
-  This is an example document for the \textsf{achemso} document
-  class, intended for submissions to the American Chemical Society
-  for publication. The class is based on the standard \LaTeXe\
-  \textsf{report} file, and does not seek to reproduce the appearance
-  of a published paper.
-
-  This is an abstract for the \textsf{achemso} document class
-  demonstration document.  An abstract is only allowed for certain
-  manuscript types.  The selection of \texttt{journal} and
-  \texttt{manuscript} will determine if an abstract is valid.  If
-  not, the class will issue an appropriate error.
+  
 \end{abstract}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Start the main part of the manuscript here.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Introduction}
-Recent breakthroughs in machine learning models predicting protein folding and interactions~\cite{??} are enabled by the community built open access databanks.
-Particularly Protein Databank~\cite{??} is an essential resource because it contains 3D structures of proteins determined based on experimental data.
-This data has enabled training of machine learning models that are able to predict proteins structures and interactions with unprecedented accuracy~\cite{??},
-which have outstanding potential applications that have potential to revolutionaze wide range of field from medicine to material science~\cite{??}. 
-While this demonsrates the immersive value of the PDB collected by community effort over decades, it also underlines the importance for such resources
-also for other systems that are beyond the scope of static 3D structures in PDB, such as intrinsically disordered proteins (IDPs), lipids and sugars. 
+Proteins are the most abundant class of macromolecules in cells. Building on the experimental structures in the PDB~\cite{wwpdb2019} and the large sequence databases such as UniProt~\cite{uniprot2025}, machine learning models now provide confident 3D structure predictions for about 58\% of the residues in the human proteome~\cite{tunyasuvunakool2021human}. Assuming the proteins compose roughly half of the cell dry weight, we estimate that static structures currently capture less than a third of the macromolecular mass of a cell. While this is a substantial achievement with outstanding potential to revolutionize wide range of field from medicine to material science~\cite{watson2023rfdiffusion,kortemme2024denovo}, a large part of the biomolecular world remains beyond the reach of static 3D structures, including intrinsically disordered proteins (IDPs), lipids and carbohydrates. Instead of static structures, these molecules sample wide range conformations according to Bolztmann distribution. 
 
-Main challenge in construction of similar resources for other biomolecules than folded proteins is the lack of well established methods for their detailed
-characterization. In contrast to folded folded proteins, these molecules cannot be described by static atomic coordinates, but they often sample wide range
-conformations according to Bolztmann distribution. Robust experimental determination of such ensembles requires vast amount of accurate and high resolution data,
-which is typically not available. Promising and widely used approach is to perform atomistic resolution molecular dynamics (MD) simulations,
-compare these against experimental data and then use the simulations to interpret the ensembles, either directly or after reweighting or selection methods~\cite{??}.
-Advantages of this approach are that the MD simulations provide, in principle, physically reasonable ensembles and that the same model can be simultaneously
-directly compared to different experimental techniques including also dynamic information~\cite{??}. This approach should filter out more unrealistic
-solutions than separate comparisons to individual experimental datasets. However, inaccuracies in underlying physical models (force fields) and challenges
-in sufficient sampling times in simulations still pose challenges in this approach.
+%Recent breakthroughs in machine learning models predicting protein folding and interactions~\cite{Jumper2021,Abramson2024,baek2021rosettafold,krishna2024rfaa} are enabled by the community built open access databanks. Particularly Protein Databank~\cite{wwpdb2019} is an essential resource because it contains 3D structures of proteins determined based on experimental data. This data has enabled training of machine learning models that are able to predict proteins structures and interactions with unprecedented accuracy~\cite{Jumper2021,Abramson2024}, which have outstanding potential applications that have potential to revolutionaze wide range of field from medicine to material science~\cite{watson2023rfdiffusion,kortemme2024denovo}. While this demonsrates the immersive value of the PDB collected by community effort over decades, it also underlines the importance for such resources also for other systems that are beyond the scope of static 3D structures in PDB, such as intrinsically disordered proteins (IDPs), lipids and sugars. 
 
-Several initiatives to make MD simulation data accessible for machine learning and other data upcycling applications have been recently emerged for proteins~\cite{??},
-lipids~\cite{??} and other molecules~\cite{??}. On the other hand, protein ensemble databank (PED) provides IDP ensembles resolved with wide
-range of techniques~\cite{??}. However, most of these do not define the quality of deposited ensembles of simulations against experiments, which would
-be crucial for many applications and further finetuning to resolve the most realistic ensembles.
+Models predicting conformational ensembles of IDPs based on machine learning~\cite{Lotthammer2024,janson2024idpsam,janson25,zhu25,Zhu2026,DeCastro2026,Novak2026,Invernizzi2025} and coarse grained simulations~\cite{tesei2024conformational,zhang24,Joseph2021} are emerging, but unlike alphafold and other models for folded proteins~\cite{Jumper2021,Abramson2024,baek2021rosettafold}, these models are not trained on experimentally determined conformations. Main challenge is that ensemble determination requires vast amount of accurate and high resolution data and well established methods for robust determination of conformational ensemble is not available~\cite{bonomi2017,Ghafouri2026}. 
 
-Only databank offering quantitative quality measure for biomolecular simulations is the NMRlipids databank and its updated version, FAIRMD lipids databanks, where
-qualities of lipid bilayer simulations are determined against C-H bond order parameters from NMR experiments and form factors from small angle x-ray scattering~\cite{??}.
+A promising and widely used approach is to run atomistic molecular dynamics (MD) simulations, validate them against experimental data, and then use the simulations to interpret conformational ensembles, either directly or after reweighting or selection~\cite{salvi16,ahmed21,borthakur_2024_16814130,sandelin2024qebss,malm26}. This approach has two main advantages. First, MD simulations in principle produce physically realistic ensembles. Second, a single model can be compared directly with several experimental techniques at once, including dynamic observables. This should rule out more unrealistic solutions than fitting each dataset separately. However, the approach is still limited by inaccuracies in the underlying physical models (force fields) and by the difficulty of reaching sufficient sampling times.
 
-Here, we present the FAIRMD proteins databank, which is constructed by following the original NMRlipids databank philosophy.
-It is an overlay databank providing quantitative quality evaluation and programmatic access for molecular dynamics simulation trajectories. 
-While the databank provides the automatic analysis and quality evaluation protocols for any proteins simulated in solution,
-the main focus in on disordered proteins whose ensembles are poorly understood, and for which MD simulations typically have poor performance and
-commonly accepted quality evaluation protocols are yet to be established. We define a quantitative quality evaluation protocol for
-MD simulations of disordered proteins based on NMR spin relaxation rates, chemical shifts and SAXS data. Furthermore, we demonstrate
-data driven applications for IDP ensemble characterization.
+Several initiatives have recently emerged to make atomistic MD simulation data accessible for machine learning and other data-reuse applications, covering proteins~\cite{Amaro2025}, lipids~\cite{kiirikki2024}, and other molecules~\cite{Scheffler2022}. In addition, the Protein Ensemble Database (PED) provides IDP ensembles determined with a wide range of techniques~\cite{monzon26}. However, most of these resources do not assess the quality of the deposited ensembles against experimental data. Such an assessment is crucial for many applications and for further refinement toward the most realistic ensembles. To our knowledge, the only databank that provides a quantitative quality measure for biomolecular simulations is the NMRlipids Databank and its successor, the FAIRMD Lipids Databank. These rank lipid bilayer simulations by comparing them with C–H bond order parameters from NMR and form factors from small-angle X-ray scattering (SAXS)~\cite{kiirikki2024}.
 
-We believe that our work paves the way for more robust characterization of IDP ensembles and provides valuable information on the current
-accuracy of our understanding and modeling capabilities if IDPs. This paves the way to more accurate ensemble determination methods and models
-for IDPs that can contribute to wide range of fields, from fundamental biology to biomedicine, biotechonolgy and material science.
+Here, we present the FAIRMD Proteins Databank, built on the same principles as the original NMRlipids Databank~\cite{kiirikki2024}. It is an overlay databank that provides quantitative quality evaluation of molecular dynamics simulation trajectories and programmatic access to them. Its automated analysis and quality evaluation protocols apply to any protein simulated in solution, but its main focus is on intrinsically disordered proteins (IDPs). For these proteins, ensembles are challenging to resolve experimentally, simulation accuracy is highly sensitive to the force field, and quality evaluation protocols are still emerging, making systematic benchmarking particularly valuable. We define a quantitative quality evaluation protocol for MD simulations of disordered proteins based on NMR spin relaxation rates, chemical shifts, and SAXS data. Finally, we demonstrate data-driven applications for characterizing IDP ensembles.
 
+Our work enables more robust characterization of IDP ensembles and provides a quantitative assessment of how accurately current models capture IDP behavior. It also offers training and validation data for machine learning and coarse-grained models of proteins with disordered regions. Together, these resources lay the groundwork for more accurate ensemble determination methods and models for IDPs, with potential impact across a wide range of fields, from fundamental biology to biomedicine, biotechnology, and materials science.
 
 
 
@@ -188,233 +165,565 @@ for IDPs that can contribute to wide range of fields, from fundamental biology t
 \section{Results and discussion}
 
 \subsection{Databank content}
-The databank in built utilizing the overlay architecture of the NMRlipids databank developed for lipid bilayers.
-Simulation trajectories are stored in publicly available repositories such as Zenodo, whereas the core databank
-is a git repository with essential metadata enabling analyses of simulations. 
-For each simulations, backbone orientational correlation maps, contact maps, distance maps, SAXS scattering intensities,
-$^{15}$N spin relaxation rates, chemical shifts and quality evaluation metrics are automatically calculated.
-Furthermore, each simulation is connected to Uniprot and PDB entries with closely matching sequences.
+The databank is built using the overlay architecture of the NMRlipids databank developed for lipid bilayers~\cite{kiirikki2024}. Simulation trajectories can be stored in publicly available that are currently Zenodo (\url{https://zenodo.org/}) and Edmond (\url{https://edmond.mpg.de/}). The core databank is a git repository (\url{https://github.com/ohsOllila/IDPdatabank}) containing  essential metadata that allow automated simulation analyzes. The structure of the databank is illustrated in Fig.~\ref{fgr:systems}. For each simulation, backbone orientational correlation maps, contact maps, distance maps, SAXS scattering intensities, $^{15}$N spin relaxation rates, chemical shifts, and quality evaluation metrics are automatically calculated. Furthermore,  simulations are connected to Uniprot entries with closely matching sequences. The list of proteins in Uniprot with the corresponding entry in the FAIRMD proteins databank is shown at \url{https://github.com/ohsOllila/IDPdatabank/blob/master/Data/uniprot_systems.csv}.
 
-In addition to simulations, databank contains experimental spin relaxation rates, chemical shifts and SAXS intensities
-automatically fetched from BMRB, SASDB and manually collected from literature.
+\begin{figure}
+  \includegraphics[width=\textwidth]{figures/systems2.pdf}
+  \caption{Available force fields and FAIRMD proteins databank structure.}
+  \label{fgr:systems}
+\end{figure}
 
-\begin{tabularx}{\textwidth}{l X X c c c c}
-\toprule
-UniProt ID & Protein name & System IDs & Similarity (\%) & Chemical shift & SAXS & Spin relaxation \\
-\midrule
+FAIRMD proteins databank currently contains 517 simulations of proteins with different force fields (force field distribution given in Fig.~\ref{fgr:systems}). Sequence lengths vary between roughly 10 and 200 residues.
+%The proteins in databank are manually classified to folded, partially folded and unfolded.
 
-P37840.1 &
-Alpha-synuclein &
-\makecell[l]{53, 104, 106, 57, 61, 62, 63, 66, 110, 112,\\
-71, 115, 116, 120, 125, 87, 102} &
-100.00 & Yes & Yes & Yes \\
-
-P37377.1 &
-Alpha-synuclein [Rattus norvegicus] &
-\makecell[l]{103, 109, 65, 73, 74, 113, 114, 118, 123, 88,\\
-89, 90} &
-100.00 & Yes & Yes & Yes \\
-
-P37377.1 &
-Alpha-synuclein [Rattus norvegicus] &
-\makecell[l]{52, 105, 111, 69, 76, 117, 77, 81, 119, 86,\\
-91, 92, 93} &
-99.29 & Yes & Yes & Yes \\
-
-A0A2R2JFW7.1 &
-Arginase [Glaciozyma antarctica PI12] &
-\makecell[l]{327, 329, 330, 333, 338, 340, 341, 344, 346, 347,\\
-348, 350, 354, 356, 357, 361} &
-100.00 & No & No & No \\
-
-P0DP23.1 &
-Calmodulin (multi-species homologs) &
-\makecell[l]{191, 192, 194, 196, 198, 199, 203, 205, 208, 209,\\
-210, 211, 212, 213, 215, 216, 219, 220, 222, 224} &
-100.00 & Yes & No & Yes \\
-
-I6YA32.1 &
-Cell wall hydrolase ChiZ [Mycobacterium tuberculosis H37Rv] &
-\makecell[l]{178, 156, 7, 11, 158, 12, 161, 18, 19, 22, 24,\\
-163, 166, 28, 167, 168, 36, 172, 41} &
-100.00 & No & Yes & Yes \\
-
-I6YA32.1 &
-Cell wall hydrolase ChiZ [Mycobacterium tuberculosis H37Rv] &
-\makecell[l]{152, 2, 3, 4, 154, 155, 6, 157, 10, 159, 160,\\
-16, 20, 162, 164, 165, 100, 32, 169, 170, 33, 34, 35, 171, 173, 174} &
-95.31 & No & Yes & Yes \\
-
-Q49AH0.2 &
-Cerebral dopamine neurotrophic factor &
-\makecell[l]{323, 328, 288, 331, 332, 289, 290, 299, 339, 342,\\
-345, 349, 351, 359, 313, 363, 367, 291} &
-100.00 & Yes & No & Yes \\
-
-Q05917.2 &
-Homeobox protein engrailed-2 &
-\makecell[l]{410, 415, 416, 417, 405, 406, 411, 418, 407, 419,\\
-420, 421, 422, 412, 408, 423, 424, 425, 409, 413} &
-100.00 & Yes & No & Yes \\
-
-Q15046.3 &
-Lysine--tRNA ligase &
-\makecell[l]{138, 139, 141, 8, 9, 17, 146, 26, 147, 121, 124,\\
-38, 148, 126, 39, 40, 127} &
-100.00 & No & No & Yes \\
-
-Q15046.3 &
-Lysine--tRNA ligase &
-\makecell[l]{1, 140, 142, 143, 144, 5, 107, 108, 13, 14, 15,\\
-145, 21, 23, 25, 99, 27, 30, 31, 122, 37, 177} &
-98.61 & No & No & Yes \\
-
-P0C5H9.1 &
-Mesencephalic astrocyte-derived neurotrophic factor &
-\makecell[l]{390, 391, 394, 395, 396, 397, 386, 381, 382,\\
-399, 387, 401, 384} &
-100.00 & No & No & No \\
-
-P0C5H9.1 &
-Mesencephalic astrocyte-derived neurotrophic factor &
-\makecell[l]{380, 392, 393, 385, 398, 383, 400} &
-98.73 & No & No & No \\
-
-O25899.1 &
-Protein TonB [Helicobacter pylori 26695] &
-218 &
-100.00 & No & No & No \\
-
-O25899.1 &
-Protein TonB [Helicobacter pylori 26695] &
-\makecell[l]{241, 251, 236, 252, 243, 237, 253, 254, 242, 255,\\
-238, 256, 239, 257, 258, 259, 244, 245, 240, 247} &
-96.74 & No & No & No \\
-
-Q99109.1 &
-Repellent protein 1 &
-\makecell[l]{285, 277, 284, 280, 281, 286, 278, 282, 283} &
-68.18 & No & No & No \\
-
-P19837.3 &
-Spidroin-1 &
-\makecell[l]{324, 293, 294, 325, 295, 326, 296, 297, 298, 334,\\
-335, 336, 337, 300, 301, 343, 302, 303, 304, 352, 305, 306, 355, 308, 309, 310, 358, 311, 360, 312, 362, 365,\\
-366, 368, 369, 370} &
-91.18 & No & No & No \\
-
-P60877.1 &
-Synaptosomal-associated protein 25 &
-\makecell[l]{431, 432, 435} &
-98.06 & No & No & No \\
-
-P60877.1 &
-Synaptosomal-associated protein 25 &
-\makecell[l]{429, 430, 433, 434} &
-97.57 & No & No & No \\
-
-P18475.2 &
-Tyrosine-protein kinase receptor torso &
-\makecell[l]{265, 266, 267, 268} &
-71.43 & No & No & No \\
-
-Q6P5W5.4 &
-Zinc transporter ZIP4 &
-\makecell[l]{54, 60, 64, 68, 79, 80, 84, 85} &
-100.00 & Yes & No & Yes \\
-
-Q6P5W5.4 &
-Zinc transporter ZIP4 &
-\makecell[l]{55, 56, 58, 59, 67, 70, 72, 75, 78, 82, 179, 83} &
-88.46 & Yes & No & Yes \\
-
-\bottomrule
-\end{tabularx}
+In addition to simulations, the databank contains experimental spin relaxation rates, chemical shifts and SAXS intensities
+automatically obtained from the Biological Magnetic Resonance Data Bank (BMRB)~\cite{hoch23}, the Small Angle Scattering Biological Data Bank (SASBDB)~\cite{kikhney20} and manually collected from the literature.~\cite{khan2015,hoseki2010,stief2023intrinsic,rindfleisch2025,ollila2018rotational,bussell2001residual,ciragan2020,tremblay2016,oeemig2018,araki2016small,shou2019,hicks2020sequence}. Spin relaxation data proteins with more than 50\% of residues disordered in BMRB (approximately 120 BMRBR entries) are included in the FAIRMD proteins databank in listed at \url{https://github.com/ohsOllila/IDPdatabank/Data/spin_relaxation_systems.csv}.
 
 
 \subsection{Quality evaluation}
-Each simulation is automatically connected to experimental data from proteins with the sequence similarity higher than ??.
-Quality of connected simulations is then evaluated based on the differences between experiments and simulations for spin relaxation rates and chemical shifts.
-The differences are first calculated per residue and then related to the accuracies that would be expected to be reached for a perfect simulation for the given variable.
-For chemical shifts, these values are taken from the estimation of accuracies reported in SPARTA publication~\cite{??}.
-For spin relaxation rates, these are taken from the simulation of a folded protein performed with a force field providing stable structures and water model with correct viscosity~\cite{??}.
-
-Figure \ref{fgr:best_worst} shows the best and worst ranked simulations.
+The quality of simulations in the FAIRMD protein databank is evaluated against experimental NMR spin relaxation rates, NMR chemical shifts, and SAXS intensities. These observables were chosen because they are available for a wide range of proteins and are sensitive to different features of the conformational ensemble and its dynamics. Simulations and experiments with similar sequences are paired, and each simulation is compared against all available experimental data using a $\chi^2$ metric. Pairs are formed even when the temperature, pH, or ionic conditions of the simulation and the experiment differ; whether the conditions match is recorded in the README.yaml files. Simulations are ranked by the $\chi^2$ of the spin relaxation rates at~\url{https://github.com/ohsOllila/IDPdatabank/blob/master/Scripts/AnalyzeDatabank/quality_table.csv}, and the table also reports the $\chi^2$ values for chemical shifts and SAXS data separately. 
+%The variance for chemical shifts is estimated from the prediction accuracies reported for SPARTA+~\cite{Shen2010}. For spin relaxation rates, the variance is estimated from the difference between experimental and simulated values for a stable folded protein simulated with a water model that reproduces the correct viscosity~\cite{ollila2018rotational}.
 
 
-\begin{figure}
-  \includegraphics[width=\textwidth]{figures/best_worst.pdf}
-  \caption{An example figure}
-  \label{fgr:best_worst}
+Figure~\ref{fig:quality_correlations} shows the correlations between the quality metrics for the simulated systems. The metrics correlate only weakly, which indicates that they capture largely complementary aspects of the conformational ensembles. SAXS is mainly sensitive to the overall dimensions of the protein, whereas chemical shifts mostly reflect the local dihedral angle distributions around the nucleus being measured. Backbone $^{15}$N spin relaxation rates probe the dynamics of the N--H bond, but in disordered and multidomain proteins these dynamics also depend on the conformational ensemble and on backbone rigidity~\cite{malm26,mantzari26,sandelin2024qebss}. In most simulations, $\chi^2$ for chemical shifts is below or close to 1, making it a weak discriminator between realistic and unrealistic simulations. SAXS separates them more clearly, but many systems with low SAXS $\chi^2$ still deviate substantially from the experimental spin relaxation rates. In line with previous studies~\cite{virtanen2020heterogeneous,sandelin2024qebss,malm26}, this suggests that spin relaxation rates are a more stringent test of simulation quality than the other observables used here. We therefore sort the simulation ranking table by spin relaxation quality.
+\begin{figure*}
+    \centering
+    \includegraphics[width=\linewidth]{figures/quality_correlations.pdf}
+    \caption{Correlations between simulation quality measures from different experiments. Each point is one simulation in the databank for which both quality measures are available. (A) Chemical shift quality against spin relaxation quality. (B) SAXS quality against spin relaxation quality. (C) SAXS quality against chemical shift quality. Black lines are least-squares linear fits. The Pearson correlation coefficient r and the number of simulations n are shown above each panel.}
+    \label{fig:quality_correlations}    
+\end{figure*}
+
+Figure~\ref{fig:residue_quality} shows the average quality of each force field, together with the average quality of individual residues. For folded proteins, both spin relaxation rates and chemical shifts agree well with experiments, with $\chi^2$ values close to one. This should not be overinterpreted, however: the databank currently contains very few folded proteins, and the error estimates used for spin relaxation times were calibrated against results for folded proteins~\cite{ollila2018rotational}. For partially folded proteins, Amber99SBws, Amber99SB-ILDN and Amber03ws agree slightly better on average with experimental spin relaxation times than DES-Amber and Amber99SB-disp. Chemical shifts do not separate the force fields for partially folded proteins, because the average $\chi^2$ values are around one for all of them. The SAXS results are not yet conclusive for partially folded proteins, as they are based on data from a single protein. For unfolded proteins, Amber99SBws and Amber03ws agree better on average with experimental spin relaxation times and chemical shifts than DES-Amber, Amber99SB-disp and CHARMM36m. Against SAXS data, Amber99SBws remains to be the best performer but Amber99SB-disp performs slightly better than Amber03ws, while DES-Amber and CHARMM36m have the highest average $\chi^2$ values for all experimental observables. No clear trends emerge across residues, although some individual residues stand out as outliers.
+
+
+\begin{figure*}[tp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/residue_quality.pdf}
+    \caption{Force-field quality against spin relaxation, chemical shift and SAXS data, by protein class. Rows show folded (A–D), partially folded (E–I) and unfolded (J–N) proteins. (A, E, J) Average spin relaxation quality of each force field. (B, F, K) Average spin relaxation $\chi^2$ per residue type. (C, G, L) Average chemical shift quality of each force field. (D, H, M) Average chemical shift $\chi^2$ per residue type. (I, N) Average SAXS quality of each force field. No SAXS data are available for folded proteins. Chemical shift differences of 5 ppm or more are excluded. In the residue panels, $\chi^2$ is first averaged over the observables of each residue and then over all occurrences of that residue type in simulations with a given force field. Residue types are grouped by class, shown by the background colour. Bar colour shows the force field and hatching shows the water model. For partially folded and unfolded proteins, force fields with spin relaxation or chemical shift data from fewer than two distinct proteins are omitted.}
+    \label{fig:residue_quality}    
+\end{figure*}
+
+On average, Amber99SBws and Amber03ws perform best. This result cannot be generalized to all proteins, however, as neither force field is the best choice in every case. For example, DES-Amber gives the highest-ranking simulations for COR15A and ChiZ in the FAIRMD protein ranking, in line with previous studies~\cite{rindfleisch2025,malm26}, and AMBER99SB-DISP seems to be most realistic for short linkers~\cite{mantzari26}. More generally, IDP ensembles appear to depend more on the force field than on the protein sequence, and the best force field for a given protein depends on the nature of its ensemble: Amber99SBws and Amber03ws perform better for highly disordered proteins, whereas DES-Amber and CHARMM36m perform better for more ordered ones~\cite{malm26}.
+
+%For chemical shift comparison, clear trends in average force field qualities are not observed. Overall, the relative disagreements with experiments in chemical shifts are significantly smaller than in spin relaxation times.
+
+
+
+\subsection{Most accurate conformation ensembles from FAIRMD protein databank}
+
+FAIRMD protein databank can be used to find the most realistic ensembles avaialable for a given protein. The list of Uniprot IDs with corresponding entries in the databank provide also the ID for highest ranking simulations \url{https://github.com/ohsOllila/IDPdatabank/blob/master/Data/uniprot_systems.csv}.
+
+Figure~\ref{fig:best_ensemble_examples} shows the conformational ensembles of partially folded and unfolded proteins from the FAIRMD proteins databank whose simulations rank best against experimental data, together with their quality evaluations. Supplementary Fig.~\ref{fig:worst_ensemble_examples} shows the lowest-ranking simulations of the same proteins. For every protein, the lowest-ranking simulation gives a more ordered conformational ensemble than the best one. This difference shows up most clearly in the spin relaxation quality. The chemical shift qualities, by contrast, are roughly the same in both figures. The SAXS data also agree poorly with the worst ensembles, except for calmodulin, whose SAXS qualities are similar in both figures. These results further show that spin relaxation data are useful for telling apart more and less realistic simulations of partially folded and unfolded proteins.
+
+%The highest and lowest ranking simulations for folded protein (C-terminal domain of TonB), partially folded (calmodulin), and unfolded (ChiZ) proteins are shown in Fig.~\ref{fig:best_ensemble_examples}. The highest ranking simulation (TonBCTD with amberff0ws) in Fig.~\ref{fig:best_ensemble_examples} A demonstrates how well simulations can reproduce the experimental data when the water model has the correct viscosity and protein has a stable fold. 
+%Highest ranking simulation for partially folded protein (calmodulin with amber99SB-ILDN) exhibits weaker correlation in orientation between domains than the lowest ranking calmodulin simulation (Fig.~\ref{fig:best_ensemble_examples} C-D), which reflects to the quality of particularly $R_1$ and $R_2$. 
+
+\begin{figure*}[tp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_top5_proteins.pdf}
+    \caption{Conformational ensembles and agreement with experiment for highly ranked proteins.
+    \textbf{A} Snapshots of every 2000th frame of the trajectory, superimposed by least-squares fitting of the protein (rotation and translation) and rendered in a common orientation.
+    \textbf{B} Backbone orientational correlations maps
+    \textbf{C, D} Quality of chemical shifts and backbone $^{15}$N spin-relaxation rates (R$_1$, R$_2$, heteronuclear NOE) againts experiments: 1.0 means agreement within experimental error, larger values mean disagreement. The colour scale is capped at 3.0 and grey marks residues with no experimental value.
+    \textbf{E} SAXS intensities compared between simulation and experiment.}
+    \label{fig:best_ensemble_examples}
+\end{figure*}
+
+
+
+%Advantage of FAIRMD proteins databank in finding the most realistic ensembles for IDPs is demonstrated for alphasynuclein in Fig.~\ref{fig:asyn_snare} A-C. Results from highest ranking simulation for alphasynuclein are shown in Fig.~\ref{fig:asyn_snare}A and the ensemble is compared with previously published results in Fig.~\ref{fig:asyn_snare}B. Ensemble resolved by Borthakur et al.~\cite{Borthakur2025} through reweighting of the 30\,$\mu$s trajectory simulated with the a99SBdisp force field~\cite{robustelli2018developing} exhibits bimodal radius of gyration distribution due to substantial self-interactions through periodic boundary conditions (Fig,.~\ref{fig:asyn_snare}C). Despite these clear artefacts, the trajectory reproduces experimental J-copulings, PRE, chemical shifts and SAXS data reasonably well (Fig.~\ref{fig:asyn_snare}B and C), demonstrating that satisfactory agreement with these observables can be achieved even by a physically unrealistic ensemble. Without cancellation of error due to periodic boundary condition artefacts, the a99SBdisp force field predicts too compact ensemble for aSyn~\cite{ahmed2021refinement,malm26}. The ensembles reweighted from a99SBdisp simulation without artefacts using metainference and Bayesian/Maximum Entropy reweighting by Ahmed et al.~\cite{ahmed2021refinement} and resolved through quality-evaluation-based simulation selection (QEBSS) by Malm et al.~\cite{malm26} yield similar unimodal radius of gyration distributions to the one from best simulation from the FAIRMD proteins databank (Fig.~\ref{fig:asyn_snare}B). Comparison of chemical shifts, J-couplings, SAXS, and PRE data calculated from these ensembles with experiment does not reveal substantial differences in ensemble quality, although the ensemble reweighted by Borthakur et al.~\cite{Borthakur2025} provides values slightly closer to experiment for chemical shifts and J-couplings (Fig.~\ref{fig:asyn_snare}B). This is expected, since chemical shifts and J-couplings were among the restraints used to reweight the Borthakur et al. ensemble but are not used to determine the ensembles by Ahmed et al., QEBSS ensembles or the best simulation from the databank.
+
+%The advantage of ensembles from the FAIRMD Proteins Databank are demonstrated in Fig.~\ref{fig:asyn_snare}. The highest-ranking simulation for $\alpha$-synuclein ($\alpha$Syn) in Fig.~\ref{fig:asyn_snare}A is compared with previously published results in Fig.~\ref{fig:asyn_snare}B. The ensemble obtained by Borthakur et al.~\cite{Borthakur2025} through reweighting of a 30\,$\mu$s trajectory simulated with the a99SBdisp force field~\cite{robustelli2018developing} exhibits a bimodal radius of gyration distribution caused by substantial self-interactions across periodic boundaries (Fig.~\ref{fig:asyn_snare}C). Despite this clear artefact, the trajectory reproduces experimental J-couplings, PRE, chemical shifts, and SAXS data reasonably well (Fig.~\ref{fig:asyn_snare}B and C), demonstrating that satisfactory agreement with these observables can be achieved even by a physically unrealistic ensemble. Without the fortuitous cancellation of errors from periodic-boundary artefacts, the a99SBdisp force field predicts an overly compact ensemble for $\alpha$Syn~\cite{ahmed2021refinement,malm26}.
+%Ensembles obtained from artefact-free a99SBdisp simulations, either reweighted using metainference and Bayesian/Maximum Entropy approaches by Ahmed et al.~\cite{ahmed2021refinement} or selected by quality-evaluation-based simulation selection (QEBSS) by Malm et al.~\cite{malm26}, yield unimodal radius of gyration distributions similar to that of the best simulation in the FAIRMD Proteins Databank (Fig.~\ref{fig:asyn_snare}B). Chemical shifts, J-couplings, SAXS, and PRE data calculated from these ensembles show no substantial differences in agreement with experiment. The ensemble of Borthakur et al.~\cite{Borthakur2025} is slightly closer to experiment for chemical shifts and J-couplings (Fig.~\ref{fig:asyn_snare}B), which is expected, since these observables were among the restraints used for its reweighting, whereas they were not used to determine the ensembles of Ahmed et al., the QEBSS ensembles, or the best databank simulation.
+
+Figure~\ref{fig:asyn_snare} illustrates the advantage of ensembles from the FAIRMD Proteins Databank by comparing the highest-ranking $\alpha$-synuclein ($\alpha$Syn) simulation (Fig.~\ref{fig:asyn_snare}A) with previously published ensembles (Fig.~\ref{fig:asyn_snare}B). The ensemble of Borthakur et al.~\cite{Borthakur2025}, reweighted from a 30\,$\mu$s a99SBdisp~\cite{robustelli2018developing} trajectory, has a bimodal radius of gyration distribution caused by substantial self-interactions across periodic boundaries (Fig.~\ref{fig:asyn_snare}C). Despite this artefact, it reproduces the experimental J-couplings, PREs, chemical shifts, and SAXS data reasonably well (Fig.~\ref{fig:asyn_snare}B and C), so good agreement with these observables does not guarantee a physically realistic ensemble. Without this fortuitous cancellation of errors, a99SBdisp gives an overly compact $\alpha$Syn ensemble~\cite{ahmed21,malm26}. Artefact-free a99SBdisp ensembles reweighted by Ahmed et al.~\cite{ahmed21} using metainference and Bayesian/Maximum Entropy approaches and the ones from quality-evaluation-based simulation selection (QEBSS)~\cite{malm26}, have unimodal radius of gyration distributions similar to that of the best databank simulation and agree with experiment about equally well (Fig.~\ref{fig:asyn_snare}B). The Borthakur et al. ensemble is only slightly closer to experiment for chemical shifts and J-couplings, as expected, since these observables were used as restraints in its reweighting but not for the other ensembles.
+
+\begin{figure*}[tp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/aSyn_PBC_issue_snare.pdf}
+    \caption{
+    \textbf{A} Most realisitic ensemble for aSyn from FAIRMD proteins databank (ID 117, AMBER03WS force field)
+    \textbf{B} Radius of gyration distributions from aSyn ensembles resolved with different methods: reweighted ensemble by Borthakur et al.~\cite{Borthakur2025}, reweighted ensemble by Ahmed et al.~\cite{ahmed21}, and QEBSS~\cite{malm26}.
+    \textbf{C} Radius of gyration as a function of time, quality of chemical shifts, example snapshots with and without spurious PBC interactions (protein in simulation box is red,  periodic image is gray), and radius of gyration distribution calculated from the 30\,$\mu$s trajectory with PBC artefacts~\cite{robustelli2018developing}. SAXS intensities from simulations and experiments~\cite{schwalbe14,Borthakur2025}.
+    \textbf{D} Most realisitic ensemble for SNARE from FAIRMD proteins databank (ID 447, AMBER99SBWS force field)
+    \textbf{E} Simulation preserving alphafold structure (ID 452, DESAMBER force field)
+    }
+    \label{fig:asyn_snare}
+\end{figure*}
+
+As another example of how the FAIRMD Proteins Databank helps identify the most realistic ensembles, Fig.~\ref{fig:asyn_snare}D shows the best-ranking ensemble of the SNARE protein, and Fig.~\ref{fig:asyn_snare}E shows a simulation in which the $\alpha$-helical structure predicted by AlphaFold is preserved throughout the trajectory. The random coil-like ensemble (Fig.~\ref{fig:asyn_snare}D) agrees substantially better with experimental spin relaxation data and slightly better with experimental chemical shifts~\cite{stief2023intrinsic} than the AlphaFold-like helical ensemble (Fig.~\ref{fig:asyn_snare}E).
+
+The artefactual ensemble with the bimodal radius of gyration distribution (Fig.~\ref{fig:asyn_snare}B) is deposited in the Protein Ensemble Database (PED00545), and the high-confidence AlphaFold prediction of the SNARE protein is distributed with its UniProt entry (P60877). The more realistic ensembles in Figs.~\ref{fig:asyn_snare}A and D demonstrate that the FAIRMD Proteins Databank can provide additional insight into the conformational ensembles of biologically highly relevant IDPs beyond what these resources offer. Many IDP ensembles in the
+literature are determined by selecting or reweighting conformations against experimental SAXS, chemical shift, J-coupling and PRE data~\cite{Borthakur2025,Ghafouri2026}. These observables are, however, reproduced well even by ensembles with spurious self-interactions across periodic boundaries~\cite{Borthakur2025,malm26}, indicating that agreement with them alone is not sufficient evidence of physical realism. Spin relaxation data, used as a quality-evaluation measure in the FAIRMD Proteins Databank, provide a more stringent criterion for realistic ensembles of disordered and multidomain proteins~\cite{sandelin2024qebss,malm26}.
+
+
+\subsection{Classifying IPDs based on ensembles}
+IDPs have been classiﬁed based on their biological functions~\cite{lee14}, but conformational classification of IDPs is rare  beyond probabilities of transient secondary structures~\cite{Sormanni2017}, in contrast to folded proteins with well-established structural descriptors ($\alpha$-helices, $\beta$-sheets). Tesei et al.~\cite{tesei2024conformational} classified IDRs with Flory scaling exponent $\nu \leq 0.45$ as compact, with $\nu \geq 0.55$ as extended and between these as ideal. In coarse grained simulations, 2\% of the human proteome IDRs were compact ($\nu \leq 0.45$), whereas 32\% were extended conformations ($\nu \geq 0.55$). The same classification is used in In MobiDB~\cite{piovesan25} with exception of the compact limit being $\nu \leq 0.475$. For all simulations in the FAIRMD proteins databank, 50\% of unfolded proteins were in compact class, 33\% in extended and 17\% in between. For the best simulations three (43\%) were extended, one compact (14\%) and three in the middle (43\%).
+
+Here we utilize the atomistic resolution descriptions of ensembles for more detailed classification of IDPs based on the backbone orientational correlation maps in Fig.~\ref{fig:clustering_backbone}. Backbones are first divided in four types: random coil (C), back-folded coil (B), extended (E), and helical (H). The proteins are classified based on the dominant backbone type and to uniform, two or three regions, or mosaic depending on the count of different backbone types within a protein. Representative backbone correlation maps, overlaid snapshots and number of proteins found in each class are shown in Fig.~\ref{fig:clustering_backbone}A.
+\begin{figure}[tp]
+    \centering
+    \includegraphics[width=1.0\linewidth]{figures/class_representatives_matrix.pdf}
+    \caption{Classes of the unfolded protein simulations. 
+    \textbf{A} Backbone correlation maps and conformational ensembles of representative simulations (medoid of its class in the standardised space) of each class, with the number of members in parentheses. 
+    \textbf{B} The best-ranking simulation of each unfolded UniProt group, one row per
+    accession. $\chi^2$ is the agreement with experimental backbone $^{15}$N spin relaxation, $\nu$ is the Flory scaling exponent, and $R^2$ meuseres the quality of power-law fit when determining the coefficient.}
+    \label{fig:clustering_backbone}
 \end{figure}
 
-\subsection{Analyses}
+%Disordered proteins in FAIRMD databank are divided in six different clusters based on backbone correlation maps. Cluster 1: random-coil-like weak correlations, cluster 2: positively correlated rigid-like chains, cluster 3: chains looping back, cluster 4: weak correlations with mixed signs, cluster 5: strong correlations with mixed signs, and cluster 6: compact systems. Backbone correlation maps and overlayed snapshots of representative systems of each cluster are shown in Fig.~\ref{fig:clustering_backbone}A. For three out of five IDP sequences with quality evaluations currently available in the FAIRMD databank, the highest-ranking simulation belongs to cluster 1. The top-ranking simulation for alphasynuclein is shown in Fig.~\ref{fig:clustering_backbone}A as the representative of this cluster. For one IDP sequence, the best-performing simulation falls into cluster 4 (ChiZ, UniProt I6YA32), and for another, into cluster 5 (ILC2, UniProt Q6P5W5). These simulations are shown as representatives of their respective clusters in Fig.~\ref{fig:clustering_backbone}A.
+
+%\begin{figure}
+%    \centering
+%    \includegraphics[width=1.0\linewidth]{figures/clusterin_backbone2.pdf}
+%    \caption{Representative backbone orientation correlation maps (top) and conformational ensembles (bottom) from preliminary conformational ensemble clusters from the FAIRMD protein databank.}
+%    \label{fig:clustering_backbone}
+%\end{figure}
+
+
+Classes for best simulations for different proteins in Fig.~\ref{fig:clustering_backbone}B suggest that many IDPs behave closely to the uniform random coils, but not all. For ChiZ, COR15A, and ICL2, multiple regions including extended and back-folding regions are found. However, the data is still limited to quite few proteins.
+%the simulations in more ordered clusters 4 and 5 provide results that are closer to experiments than random coil-like simulations. 
+%Cluster 2 contains mainly simulations with 
+On the other hand, many proline rich sequences land to the extended glass in line with experiments~\cite{mantzari26}. 
+%None of the simulations in cluster 3 provides higest ranking systems for any protein currently in the databank, but this may be due to limited amount sequences currently available. 
+Simulations that land to the helical class for proteins that are classified unfolded contain mostly significant simulation artefacts due to the force field, initial configuration or both.
+
+%Figure~\ref{fig:clustering_backbone} shows the classification of multidomain and unfolded proteins based on backbone orientational correlation matrices. The clusters are ordered in the figure according to the average strenghts of correlation matrices. In the multi-domain protein case, systems with most positive correlation are put into the same cluster 15. In the case of unfolded proteins, the systems with least correlations and mostly positivite correlations are put into own clusters, 1 and 20 respectively. Also occurance of different clusters in simulations with different force fields (Fig.~\ref{fig:clustering_backbone} C and D) for different proteins (Figure~\ref{fig:clustering_backbone} E and F) are shown. 
+
+The prevalence of simulations with different force fields and proteins in different clusters is shown in supplementary Fig.~\ref{fig:class_prevalence}. In line with previously reported results~\cite{malm26}, AMBER99SBWS and AMBER03WS predictions are concentrated to random coil class whereas back-folded class and number of different classes are increasing for AMBER99SB-DISP, desamber, and CHARMM36 simulations. The results provide yet another demonstration that IDP ensembles features in MD simulations depend more on force field parameters than the sequence. 
+
 
 \section{Conclusions}
+We present the FAIRMD Protein Databank, which provides quality evaluation of, and programmatic access to, MD simulations of proteins. The databank is built on the overlay databank structure originally introduced for the NMRlipids Databank~\cite{kiirikki2024}. Simulations are evaluated against experimental NMR spin relaxation rates, chemical shifts, and SAXS data. Proteins in the databank are classified as folded, partially folded, or unfolded, with a particular focus on proteins containing disordered regions, which lie beyond the reach of current experimental and computational structure determination methods. Compared with existing resources for MD simulation data and IDP ensembles such as MDposit (\url{https://mdposit.mddbr.eu})~\cite{Amaro2025} and PED~\cite{monzon26}, the main contribution of the databank is this quality evaluation of conformational ensembles for proteins with disordered regions.
+
+The experimental parameters used for quality evaluation provide complementary information on how accurately MD simulations reproduce experiments. Among them, spin relaxation data are the most sensitive to the conformational ensemble and therefore give the clearest contrast between simulation results, in line with previous findings~\cite{malm26}. Ensembles determined from SAXS, chemical shift, J-coupling, and PRE data alone can be artificial, for example by containing periodic boundary condition artefacts, whereas spin relaxation data place more stringent constraints on the solution~\cite{malm26,Borthakur2025}. This suggests that including spin relaxation data in quality evaluation is likely to yield more realistic ensembles. Ensembles in the FAIRMD Protein Databank that agree well with experimental spin relaxation data can therefore generally be considered more realistic than those from approaches relying only on less restrictive experimental data. In those approaches, ensemble accuracy refers only to the reproduction of experimental values, not to whether the ensemble itself is correct~\cite{Borthakur2025,zhu25,Zhu2026,jeon26,Schnapka2026,Novak2026}.
+
+The quality ranking in the FAIRMD Proteins Databank can be used to identify the most realistic conformational ensembles for a given protein based on its UniProt ID. We demonstrate the advantages of selecting the best-ranked ensembles from the databank for $\alpha$-synuclein and SNARE. For $\alpha$-synuclein, a potential drug target for neurodegenerative diseases~\cite{Calabresi2023}, ensembles that agree with SAXS, chemical shift, $J$-coupling, and PRE data can still be unrealistic. In contrast, the ensembles that also reproduce spin relaxation data in the FAIRMD Proteins Databank can be considered more realistic. For SNARE, a mediator of vesicle fusion~\cite{rizo12}, AlphaFold predicts a helical conformation. The FAIRMD Proteins Databank instead provides a structural interpretation of the experimental spin relaxation data~\cite{stief2023intrinsic}: SNARE forms a random-coil ensemble with a persistence length of 2.9~\AA{}. These examples show that the FAIRMD Proteins Databank is useful for characterizing biologically relevant intrinsically disordered proteins (IDPs).
+
+The quality evaluation and the large number of simulations in the FAIRMD Proteins databank, covering many proteins and force fields, allow simulations to be compared and their average quality to be assessed across force fields. AMBER99SB-ws and AMBER03ws produce more disordered ensembles and, on average, agree better with experiments than AMBER99SB-disp, DES-Amber, and CHARMM36. However, for IDPs that are less disordered, force fields with lower average performance can give more realistic ensembles. The average quality may also be biased by the set of proteins currently in the databank. In addition, as observed previously~\cite{malm26}, IDP ensembles in MD simulations depend more on force-field parameters than on sequence. We did not observe a significant dependence of the average residue-level quality on the force field. In conclusion, which parameters give the most realistic simulation of a given protein depends on where the protein lies on the disorder spectrum, and this is often difficult to know a priori.
+
+We proposed a classification of IDP ensembles based on the backbone orientational correlation maps. While the most realistic ensembles for most IDPs in the current databank fall into the random coil class, some IDPs exhibit more complex ensembles with extended back-folded regions.
 
 \section{Methods}
 
-\subsection{Databank structure}
+\subsection{Structure of the Databank}
+The overlay structure originally designed for the NMRlipids Databank~\cite{kiirikki2024} is adapted for FAIRMD proteins databank and illustrated in Fig.~\ref{fgr:systems}. It is composed of the {\it Data layer} containing raw data in publicly available servers (e.g. Zenodo (\href{https://www.zenodo.org/}{zenodo.org} and Edmond \href{https://edmond.mpg.de/}{edmond.mpg.de}), the {\it Databank layer} containing the core databank content located in a git repository at \href{https://github.com/ohsOllila/IDPdatabank/}{github.com/ohsOllila/IDPdatabank}, and \textit{the Application layer} that is composed of repositories and tools that read information from the Databank layer for further analyses. The current version of the \textit{databank layer} is also stored in Zenodo (\href{XX}{DOI: XX}). Similarly to the NMRlipids databank, the essential information of each simulation needed for further analyses is stored in a human-and-machine-readable README.yaml file located in a subfolder of the \texttt{/Data/Simulations} folder in the {\it Databank layer} repository. The subfolders are named based on hash codes of the trajectory and topology files of each simulation. The content of these files is similar to the NMRlipids Databank with the exception of description of protein composition, experimental data and information about the water in simulations. Unlike the NMRlipids databank, not all trajectories include water molecules. Water is omitted from some trajectories to save disk space, since protein simulations typically need much more water than lipid-only simulations and therefore produce much larger files. On the other hand, pH and used water model are automatically extracted from topology files and stored into the README.yaml files. Results from backbone correlation, radius of gyration, contact map, distance map, secondary structure, SAXS, chemical shift, and spin relaxation analyses, as well as quality evaluation results are stored in the same folders as the README.yaml files. Experimental data used for quality evalution are stored in the \texttt{/Data/experiments} folder, relevant scripts in the \texttt{/Scripts/} folder, and ranking of simulations based on quality evaluation in \texttt{Data/quality\_table.csv} in the \textit{Databank layer} repository. The scripts in the NMRlipids Databank are mainly written in Python and many of them use the MDAnalysis module~\cite{gowers2019mdanalysis,michaud2011mdanalysis}. 
+%Whenever specific files or folders are referred here, they locate at the {\it Databank layer} repository unless stated otherwise. 
 
-Proteins are described in COMPOSITION fields in README.yaml files 
+\subsection{Universal naming convention for molecules and atoms} \label{naming}
+For molecules other than proteins, the FAIRMD proteins databank uses the universal molecule naming conventions and atom-name mapping files defined in the NMRlipids Databank~\cite{kiirikki2024} (see the \href{https://databank.readthedocs.io/stable/schemas/moleculesAndMapping.html#molecule-names}{FAIRMD lipids databank documentation}). The force-field-specific molecule names and mapping file names for these molecules are given in the README.yaml files, and the mapping files themselves are stored in \texttt{/Data/Molecules} in the databank repository. For proteins, the \texttt{COMPOSITION} field of the README.yaml files contains only the sequence in FASTA format, with no mapping file. Protein analyses therefore rely on generally accepted protein nomenclature, and the FAIRMD proteins databank does not provide automated tools for analyses that require specific protein atom names.
 
-\subsection{Analysis of simulations}
-Analyses of backbone orientational correlation maps, contact maps, distance maps, SAXS scattering intensities,
-$^{15}$N spin relaxation rates are adapted from a previous publication~\cite{??}.
+\subsection{Adding data to FAIRMD proteins Databank}
+Like the NMRlipids Databank~\cite{kiirikki2024}, the FAIRMD proteins databank is open for anyone to add simulation data. In practice, contributors first enter the required information manually into an info.yaml file and submit it to the \texttt{/Data/info\_files} folder through a GitHub pull request. The \texttt{/Scripts/BuildDatabank/AddData.py} script then automatically extracts the remaining information stored in the README.yaml files. The manually entered and automatically extracted information is the same as in the FAIRMD lipids databank (see the \href{https://databank.readthedocs.io/stable/schemas/simulation_metadata.html#readmesimu}{FAIRMD lipids documentation}), with two exceptions: the protein composition field requires the sequence in FASTA format, and the \texttt{PROTEIN\_CLASS} field requires the protein class (folded, partially folded, or unfolded). To prevent ineligible entries and minimize human error, pull requests are reviewed before they are accepted and the README.yaml files are generated. The FAIRMD proteins databank currently consists of simulations that are available on Zenodo or Edmond under an appropriate license, many of which are associated with a publication~\cite{malm26,mantzari26,oeemig2018,sanchez24,rindfleisch2025,sandelin2024qebss,ollila2018rotational,virtanen2020heterogeneous}.
 
-Chemical shifts are calculated with SPARTA~\cite{??}.
 
 \subsection{Experimental data}
-Spin relaxation rates and chemical shifts and related metadata are automatically fetched from BMRB for all proteins with ???.
-In addition, some relevant data from literature are manually entered.
+Experimental data that is currently used for the quality evaluation in FAIRMD proteins databank is currently composed of NMR spin relaxation rates, NMR chemical shifts and SAXS scattering intensities that are stored in \texttt{/Data/experiments} in the NMRlipids Databank repository. Each experimental data set has a yaml file describing the relevant metadata including sample pH, temperature, buffer composition, and magnetic field for NMR experiments. The metadata file format is similar to that used in BMRB~\cite{hoch23}. The NMR data currently in the NMRlipids Databank is fetched from BMRB using the code at \texttt{Scripts/BuildDatabank/create\_experimental\_data\_file.py} in the databank repository, or manually entered from publications~\cite{khan2015,hoseki2010,stief2023intrinsic,rindfleisch2025,ollila2018rotational,bussell2001residual,ciragan2020,tremblay2016,oeemig2018}. Spin relaxation data in the BMRB for proteins with more than 50\% of residues disordered according to their chemical shifts (approximately 120 entries) are already included in the FAIRMD proteins databank. The X-ray scattering data is fetched from SASBDB~\cite{kikhney20} using the code at \texttt{Scripts/BuildDatabank/create\_saxs\_data\_file.py} in the databank repository, or manually entered from publications~\cite{araki2016small,shou2019,hicks2020sequence}. 
 
-SAXS data from articles and SASDB~\cite{??} are manually entered.
 
-\subsection{Combining simulations and experiments}
+\subsection{Usage of FAIRMD proteins databank}
+FAIRMD proteins databank can be installed using pip by following the instructions in the git repository (\url{https://github.com/ohsOllila/IDPdatabank}). After installation, the simulations can be analyzed similarly to the NMRlipids Databank~\cite{kiirikki2024} by executing a program that
+1) loops over the README.yaml files in the {\it Databank layer},
+2) downloads the data using the information in the README.yaml files, and then
+3) performs the desired analysis on a local computer utilising the universal naming conventions for molecules and atoms defined in the README.yaml and mapping files.
+%Templates for user-defined analyses are available at XX. 
+%Further practical examples of codes performing such analyses are listed in Supplementary Tables~\ref{tab:codes} and~\ref{tab:codesApplication}.  The equilibration period given by the user (TIMELEFTOUT in Supplementary Table~\ref{tab:READMEkeys}) is discarded from the trajectories in all analysis codes. For further details, see the NMRlipids Databank documentation \href{https://nmrlipids.github.io/}{nmrlipids.github.io}. 
 
-\subsection{Quality evaluation}
-Quality of each simulation is evaluated againts experimental NMR chemical shift, SAXS and NMR spin relaxation data.
+\subsection{Analyses of simulations}
+Analyses of backbone orientational correlation maps, radius of gyration, contact maps, distance maps, secondary structure propensities, SAXS scattering intensities, NMR chemical shifts and backbone $^{15}$N spin relaxation rates are implemented in \texttt{Scripts/AnalyzeDatabank/calcProperties.py} as described previously~\cite{malm26}. Shortly, radius of gyration distributions were calculated using \textit{gmx gyrate} in Gromacs package~\cite{gromacs2024}. Secondary structure analysis performed by the DSSP algorithm~\cite{touw2015series} implemented in MDTraj~\cite{McGibbon2015MDTraj} Python library. Distance and contact maps between backbone $\alpha$-carbon atoms were calculated using MDAnalysis~\cite{gowers16}. Contact maps represent the pairwise probability that residues have their $\alpha$-carbon atoms located within a cutoff distance of $d_{cutoff} = 15.0$ Å. Backbone orientation correlation maps were calculated from dot products of vectors connecting adjacent $C_\alpha$ atoms in the backbone $ \langle \boldsymbol{n}_{i} \cdot \boldsymbol{n}_{j} \rangle$, where the average is taken over the ensemble and \(\boldsymbol{n}_{i}\) is the vector between $\alpha$-carbon atoms in residues \(i\) and \(i+1\)~\cite{virtanen2020heterogeneous}. Positive or negative values of the averaged and normalized dot product indicate a positive or negative orientational correlation between the residues, respectively, while completely random orientations give zero. SAXS intensities were calculated from snapshots between 1000 frames using CRYSOL~\cite{franke17} and averaged over the trajectory. Chemical shifts were calculated from frames between 100\,ns using SPARTA+ algorithm~\cite{Shen2010}. Spin relaxation times were calculated from N-H bond rotational correlation functions and redfield equations~\cite{kay89} with the previously described implementation~\cite{malm26}.
 
-Spin relaxation times were calculated from each simulation as described previously~\cite{ollila18,sandelin25,malm26}.
-Qualities for each spin relaxation rates (SR = $R_1$, $R_2$ or hetNOE) were calculated as
+\subsection*{Matching simulations with experimental data}
+Simulations and experiments were matched by the sequence of the simulated
+protein and of the measured construct. If the two sequences were identical,
+the experiment was linked directly. Otherwise, the sequences were aligned
+globally (Needleman--Wunsch) with Biopython~\cite{cock2009biopython}, using
+the BLOSUM62 substitution matrix~\cite{henikoff1992blosum} and gap opening
+and extension penalties of $-10$ and $-0.5$. A non-identical experiment was
+linked if two conditions held: (i)~its alignment score exceeded 80\% of the
+score of the simulated sequence aligned with itself, and (ii)~the two
+sequences differed in length by fewer than ten residues. This tolerates
+small construct differences, such as point mutations, purification tags or
+truncated termini, while excluding unrelated proteins and substantially
+different constructs. Identical and aligned matches were distinguished in
+the databank by storing the alignment score, with a sentinel value for
+identical sequences.
+
+For every linked pair, we compared pH, temperature and ionic strength
+between the simulation and the experiment, and recorded whether each pair of
+values agreed within a tolerance. The tolerances were $\pm 0.5$~pH units,
+$\pm 10\%$ of the experimental temperature (in kelvin), and $\pm 30\%$ of
+the experimental ionic strength, with a minimum tolerance of 0.03~M. The
+ionic strength was computed as $I = \tfrac{1}{2}\sum_i c_i z_i^2$ for both
+systems. For experiments, $c_i$ were the reported buffer concentrations and
+$z_i$ the charges of the buffer species at the reported pH, taken from a
+lookup table that accounts for the protonation state of buffer compounds
+such as phosphate and Tris. Proteins and uncharged additives were excluded.
+For simulations, ion concentrations were calculated from the number of ions
+relative to the number of water molecules, taking pure water as 55.5~M. 
+The pH of each simulation was determined from tpr files. The protonation state of each titratable group (Asp,
+Glu, His, Lys, Cys, Tyr, and the free N- and C-termini) was determined by
+counting the hydrogens bonded to its titratable atoms. Cysteines in disulfide bonds were excluded. Each group
+then constrains the pH through its model p$K_\mathrm{a}$ in unfolded
+peptides~\cite{thurlkill2006pka}: a protonated group implies
+pH~$<$~p$K_\mathrm{a}$ and a deprotonated group implies
+pH~$>$~p$K_\mathrm{a}$. Together, these give the pH range consistent with
+all protonation states of the simulation. If this range contained pH~7, the
+pH of the simulation was taken as 7. Otherwise, the midpoint of the range
+was used, or, for a range open on one side, a value one pH unit beyond its
+finite limit. The pH range was stored in the metadata together with this
+estimate, and simulations whose protonation states implied contradictory
+limits were flagged.
+
+The links, the experimental
+conditions and the match flags were written to the metadata file of each
+simulation, which the analysis scripts use to find the experimental data
+for a given simulation.
+
+
+\subsection{Spin relaxation quality evaluation}
+Experimental relaxation times were first converted to rates, $R_1 = 1/T_1$ and
+$R_2 = 1/T_2$. For each observable $X \in \{R_1, R_2, \mathrm{hetNOE}\}$, the
+quality of the simulated value for residue $i$ was then estimated as
 \begin{equation}
-    \mathrm{SR_q} = \frac{\mathrm{SR_{sim}} - \mathrm{SR_{exp}}}{\mathrm{SR_{rmsd}}},
+  q_{X,i} = \frac{|X_i^{\mathrm{sim}} - X_i^{\mathrm{exp}}|}{\sigma_X},
+  \label{eq:quality_relaxation}
 \end{equation}
-where accuracies of ${\mathrm{SR_{rmsd}}}$ estimated from the root mean square deviation between simulation and experiment for a folded protein simulated with a water model having correct viscosity and a well-validated force field for folded proteins ($\mathrm{SR_{rmsd}}[R_1]$ = 0.18, $\mathrm{SR_{rmsd}}[R_2]$ = 3.8, $\mathrm{SR_{rmsd}}$[hetNOE]=0.1) ~\cite{ollila2018rotational}. This provides a rough upper bound for the simulation-experiment discrepancy when the protein structure and water viscosity are both realistic.
+for all residues for which experimental data are available. Here, $\sigma_X$ is
+a fixed, observable-specific tolerance given by the root mean square deviation
+between simulation and experiment for a folded protein simulated with a
+well-validated force field and a water model with correct viscosity:
+$\sigma_{R_1} = \SI{0.18}{\per\second}$,
+$\sigma_{R_2} = \SI{3.8}{\per\second}$ and
+$\sigma_{\mathrm{hetNOE}} = 0.1$~\cite{ollila2018rotational}.
+These values therefore represent the typical discrepancy expected when both the
+protein structure and the water viscosity are realistic. Values of
+$q_{X,i} < 1$ indicate agreement with experiment. For clarity in
+visualization, the color scale is limited to $1 \leq q_{X,i} \leq 4$.
+A similar quality measure has been used previously~\cite{malm26}.
 
-Chemical shifts were calculated from simulations using SPARTA+ algorithm~\cite{Shen2010} that is commonly used to calculate chemical shifts for simulation quality evaluation~\cite{robustelli2018developing,crehuet19}. Snapshots between 100\,ns were used.
-Quality of chemical shifts predicted by simulations for each residue, $CS_q$, were calculated from the difference with experiments with respect to the accuracy of SPARTA+ calculation reported in the original publication~\cite{Shen2010}
+In addition to the residue-level evaluation, the overall agreement for a protein was quantified with a $\chi^2$ metric for each
+observable,
 \begin{equation}
-    \mathrm{CS_q} = \frac{\delta_{\mathrm{sim}} - \delta_{\mathrm{exp}}}{\delta_{\mathrm{rmsd}}},
+  \chi^2_X = \sum_{i=1}^{N_X} q_{X,i}^2
+           = \sum_{i=1}^{N_X}
+             \left( \frac{X_i^{\mathrm{sim}} - X_i^{\mathrm{exp}}}{\sigma_X} \right)^2 ,
+  \label{eq:chi2_relaxation}
 \end{equation}
-where atom specific SPARTA+ accuracies for coil regions are
-$\delta_{\mathrm{rmsd}}[\mathrm{C}]$ = 1.5,
-$\delta_{\mathrm{rmsd}}[\mathrm{C}_{\alpha}]$ = 1.0,
-$\delta_{\mathrm{rmsd}}[\mathrm{C}_{\beta}]$ = 1.3,
-$\delta_{\mathrm{rmsd}}[\mathrm{H}_{\mathrm{N}}]$ = 0.55,
-$\delta_{\mathrm{rmsd}}[\mathrm{H}_{\alpha}]$ = 0.3, and
-$\delta_{\mathrm{rmsd}}[\mathrm{N}]$ = 2.5 ppm. 
+where the sum runs over the $N_X$ residues with both simulated and
+experimental values. To make proteins and datasets of different sizes comparable, we report the
+reduced value $\chi^2_X / N_X$, i.e., the mean squared quality per residue,
+for each observable. To summarize the overall agreement of each system, these
+reduced values were further averaged over the spin relaxation values ($R_1, R_2, \mathrm{hetNOE}\ $) available for that
+system.
+
+\subsection{Chemical shift quality evaluation}
+The quality of the simulated chemical shift of nucleus $k \in \{\mathrm{C}', \mathrm{C}_\alpha, \mathrm{C}_\beta, \mathrm{H}^\mathrm{N}, \mathrm{H}_\alpha, \mathrm{N}\}$ in residue $i$ was estimated as
+\begin{equation}
+  q_{k,i} = \frac{|\delta^{\mathrm{sim}}_{i,k} - \delta^{\mathrm{exp}}_{i,k}|}{\sigma_k},
+  \label{eq:cs_quality}
+\end{equation}
+where $\delta^{\mathrm{sim}}_{i,k}$ and $\delta^{\mathrm{exp}}_{i,k}$ are the simulated and experimental shifts. Here, $\sigma_k$ is a fixed, nucleus-specific tolerance given by the SPARTA+ prediction error for coil regions~\cite{Shen2010}:
+$\sigma_{\mathrm{C}'} = 1.5$~ppm,
+$\sigma_{\mathrm{C}_\alpha} = 1.0$~ppm,
+$\sigma_{\mathrm{C}_\beta} = 1.3$~ppm,
+$\sigma_{\mathrm{H}^\mathrm{N}} = 0.55$~ppm,
+$\sigma_{\mathrm{H}_\alpha} = 0.3$~ppm and
+$\sigma_{\mathrm{N}} = 2.5$~ppm.
+Values of $q_{k,i} < 1$ indicate agreement with experiment. For clarity in visualization, the color scale is limited to $1 \leq q_{k,i} \leq 4$.
+
+In addition to the residue-level evaluation, the overall agreement for a protein was quantified with a $\chi^2$ metric for  each nucleus type,
+\begin{equation}
+  \chi^2_k = \sum_{i=1}^{N_k} q_{k,i}^2
+           = \sum_{i=1}^{N_k}
+             \left( \frac{\delta^{\mathrm{sim}}_{i,k} - \delta^{\mathrm{exp}}_{i,k}}{\sigma_k} \right)^2 ,
+  \label{eq:cs_chi2}
+\end{equation}
+where the sum runs over the $N_k$ residues with both simulated and experimental values. Deviations of
+$|\delta^{\mathrm{sim}}_{i,k} - \delta^{\mathrm{exp}}_{i,k}| \geq 5$~ppm were treated as outliers and excluded from the sum. To compare proteins of different lengths and datasets of different completeness, we report the reduced value $\chi^2_k / N_k$ for each nucleus type. To summarize the overall agreement of each system, these reduced values were further averaged over the nucleus types available for that system.
 
 
-For spin relaxation rates and chemical shifts, quality evaluation values less than 1 indicate agreement with experimental observations. For clarity in visualization, the color scale is limited to values between 1 and 3.
+\subsection{SAXS quality evaluation}
+Experimental SAXS curves were first preprocessed as follows. Missing
+experimental errors were filled in by linear interpolation from neighbouring
+points. If a dataset reported no errors at all, they were estimated as the
+larger of a $q$-dependent relative error typical of biological SAXS data and
+the local noise level, the latter obtained from the residuals of a
+Savitzky--Golay fit. Because the errors reported with SAXS data are often
+over- or underestimated, each experimental curve was processed with Bayesian
+indirect Fourier transformation (BIFT)~\cite{Hansen2000}, using up to 70
+points to represent the pair distance distribution $p(r)$. The experimental
+errors were then rescaled by the BIFT error-correction
+factor~\cite{larsen2021noise}. The resulting BIFT-processed intensities
+$I^{\mathrm{exp}}(q)$ and errors $\sigma^{\mathrm{exp}}(q)$ were used in all
+comparisons.
 
-To calculate SAXS intensities, snapshots between 1000 frames were first extracted from MD simulation trajectories in pdb format. 
-SAXS intensities were then calculated from each snapshot using CRYSOL~\cite{franke17} and averaged over the trajectory. 
-The averaged profiles were then fitted to the experimental data by applying a global scale and vertical offset by minimizing the chi-squared objective function:
-\begin{align}
-\chi^2 = \sum_q \frac{\left( I_{\text{exp}}(q) - [s \cdot I_{\text{sim}}(q) + o] \right)^2}{I_{\text{exp}}(q)}, 
-\end{align}
-where \( s \) is a scaling factor and \( o \) is an additive offset. Optimization was performed using the \texttt{scipy.optimize.minimize} function in Python, with bounded constraints on both parameters. Qualities of scattering curves were then evaluated using the root-mean-square relative error (RMSRE) as:
-\begin{align}
-\text{RMSRE} = \sqrt{ \frac{1}{N} \sum_{q} \left( \frac{I_{\text{sim}}(q) - I_{\text{exp}}(q)}{I_{\text{exp}}(q)} \right)^2 },    
-\end{align}
-where \( I_{\text{sim}}(q) \) and \( I_{\text{exp}}(q) \) are the simulated and experimental intensities at each scattering vector \( q \), respectively, and \( N \) is the number of data points. 
+The simulated profile $I^{\mathrm{sim}}(q)$ was interpolated with a cubic
+spline onto the experimental $q$ points, and only the $q$ range covered by
+both datasets was used. Because experimental intensities are on an arbitrary
+scale and may contain a constant background, the experimental curve was
+mapped onto the simulated one by a linear transformation
+$c\,I^{\mathrm{exp}}(q) + b$. The scale factor $c$ and offset $b$ were
+obtained by weighted linear least squares, with weights given by the total
+uncertainty
+\begin{equation}
+  \sigma^{\mathrm{tot}}_i
+  = \sqrt{\left(c\,\sigma^{\mathrm{exp}}_i\right)^2
+          + \left(\sigma^{\mathrm{sim}}_i\right)^2 },
+  \label{eq:saxs_sigma}
+\end{equation}
+where $\sigma^{\mathrm{exp}}_i = \sigma^{\mathrm{exp}}(q_i)$ and
+$\sigma^{\mathrm{sim}}_i$ is the uncertainty of the simulated intensity at
+$q_i$. Because $\sigma^{\mathrm{tot}}_i$ depends on $c$, the fit was
+initialized from an unweighted solution and iterated ten times. Agreement was
+then quantified by the reduced $\chi^2$,
+\begin{equation}
+  \chi^2_{\mathrm{SAXS}}
+  = \frac{1}{N - 1} \sum_{i=1}^{N}
+    \left( \frac{I^{\mathrm{sim}}(q_i) - c\,I^{\mathrm{exp}}(q_i) - b}
+                {\sigma^{\mathrm{tot}}_i} \right)^2 ,
+  \label{eq:saxs_chi2}
+\end{equation}
+where $N$ is the number of experimental points in the overlapping $q$ range.
+When more than one experimental dataset was available for a system,
+$\chi^2_{\mathrm{SAXS}}$ was calculated separately for each.
 
 
 
 
 
+\subsection*{Gaussian-process assessment of SAXS agreement}
 
+As an alternative to the $\chi^2$ comparison, which depends on the error
+bars reported with the experimental data, we assessed agreement with SAXS
+data against a Gaussian-process (GP) model of each experimental curve. This
+model infers the noise level from the data and does not use the reported
+errors.
+
+\paragraph{GP model of the experimental data.}
+Experimental intensities up to $q = 0.5$~\AA$^{-1}$ were used, after
+removing non-positive and non-finite values. To limit the cubic cost of GP
+inference, curves with more than 200 points were thinned to 200 points by
+selecting evenly spaced indices, and intensities were divided by their
+maximum value. The scattering intensity was modelled through its relation to
+the pair distance distribution $P(r)$,
+\begin{equation}
+  I(q_j) = b + \int_0^{r_{\max}} P(r)\,\frac{\sin(q_j r)}{q_j r}\,\mathrm{d}r
+           + \varepsilon_j ,
+  \qquad \varepsilon_j \sim \mathcal{N}(0, \sigma_n^2),
+  \label{eq:gp_ift}
+\end{equation}
+where $b$ is a constant background and $\sigma_n$ is a constant
+observation-noise standard deviation. Both were inferred from the data. The
+integral was evaluated with the trapezoidal rule on a uniform grid of 401
+points with $r_{\max} = 400$~\AA. A zero-mean GP prior was placed on $P(r)$,
+\begin{equation}
+  \mathrm{cov}\left[P(r), P(r')\right]
+  = w(r)\,w(r')\,\exp\!\left[-\frac{(r - r')^2}{2\ell^2}\right],
+  \qquad
+  w(r) = A\left[1 - e^{-(r/r_0)^2}\right] e^{-(r/R)^2} .
+  \label{eq:gp_kernel}
+\end{equation}
+The envelope $w(r)$ makes $P(r)$ vanish at $r = 0$ and decay at large
+distances, and the squared-exponential term makes $P(r)$ smooth over a
+correlation length $\ell$. No positivity or normalisation constraint was
+imposed on $P(r)$. Equation~\eqref{eq:gp_ift} is linear in $P(r)$, so the
+intensities also follow a GP, and the marginal likelihood is available in
+closed form.
+
+The six hyperparameters
+$\boldsymbol{\theta} = (A, \ell, r_0, R, \sigma_n, b)$ were given uniform
+priors within fixed bounds: $\ell \in [2, 200]$~\AA, $r_0 \in [2, 100]$~\AA,
+$R \in [4, 100]$~\AA, $\sigma_n \in [10^{-6}, 1]$ and
+$b \in [10^{-8}, 0.5]$, the last two relative to the maximum intensity.
+$\boldsymbol{\theta}$ was sampled from its posterior with the No-U-Turn
+Sampler (NUTS)~\cite{hoffman2014nuts} in Pyro~\cite{bingham2019pyro},
+starting near the maximum a posteriori estimate. We ran two chains, each
+with 2000 warm-up and 1500 production steps and a target acceptance
+probability of 0.9. A fit was considered converged if the split
+$\hat{R}$~\cite{vehtari2021rhat} was below 1.01 for every hyperparameter,
+the effective sample size exceeded 100, and no divergent transitions
+occurred. For each posterior draw of $\boldsymbol{\theta}$, we computed the
+conditional posterior mean and variance of the noise-free intensity at
+every experimental $q_j$. These were combined into an equal-weight Gaussian
+mixture over draws, giving a predictive mean $\mu_j$ and a variance that
+includes both the conditional variance and the spread of the conditional
+means between draws. Adding the posterior mean of $\sigma_n^2$ gave the
+predictive standard deviation $s_j$, which describes the range of
+intensities expected in a repeated measurement. The GP fit of each
+experimental data set was computed once and stored together with the
+experimental data.
+
+\paragraph{Scoring of simulations.}
+The ensemble-averaged simulated intensity $I^{\mathrm{sim}}(q)$, computed
+with CRYSOL as described above, was linearly interpolated onto the $q_j$ of
+the GP fit within the range covered by both. The simulated curve was then
+matched to the GP mean by a scale factor $c \geq 0$ and a constant offset
+$b'$, obtained by weighted linear least squares,
+\begin{equation}
+  (c, b') = \arg\min_{c \geq 0,\, b'}
+  \sum_j \omega_j
+  \left( \frac{c\, I^{\mathrm{sim}}(q_j) + b' - \mu_j}{s_j} \right)^2 .
+  \label{eq:gp_scale}
+\end{equation}
+Here $\omega_j$ are normalised trapezoidal weights proportional to the
+$q$ interval around each point ($\sum_j \omega_j = 1$), so the result does
+not depend on how densely $q$ is sampled. The fitted curve
+$x_j = c\, I^{\mathrm{sim}}(q_j) + b'$ was scored against the predictive
+distribution $\mathcal{N}(\mu_j, s_j^2)$ at each point using the continuous
+ranked probability score (CRPS)~\cite{gneiting2007scoring}, which has a
+closed form for a Gaussian~\cite{gneiting2005crps}:
+\begin{equation}
+  \mathrm{CRPS}_j = s_j \left[ z_j \left( 2\Phi(z_j) - 1 \right)
+                    + 2\varphi(z_j) - \frac{1}{\sqrt{\pi}} \right],
+  \qquad z_j = \frac{x_j - \mu_j}{s_j},
+  \label{eq:crps}
+\end{equation}
+where $\Phi$ and $\varphi$ are the standard normal cumulative distribution
+and density functions. The quality score is the $q$-weighted CRPS divided by
+the $q$-weighted predictive standard deviation,
+\begin{equation}
+  S_{\mathrm{GP}} = \frac{\sum_j \omega_j\, \mathrm{CRPS}_j}
+                         {\sum_j \omega_j\, s_j} .
+  \label{eq:gp_score}
+\end{equation}
+Lower values of $S_{\mathrm{GP}}$ indicate better agreement. A curve equal
+to the GP mean gives $S_{\mathrm{GP}} = 0.234$, and curves that deviate by
+one or two predictive standard deviations at every point give 0.602 and
+1.453, respectively. The GP is evaluated point by point, which avoids
+inverting its strongly correlated and often nearly singular covariance
+matrix in $q$. When a simulation had more than one matching experimental
+data set, $S_{\mathrm{GP}}$ was calculated separately for each.
+
+\subsection{Calculation of Flory exponents}
+The compaction of each conformational ensemble was quantified with the Flory
+scaling exponent of its internal scaling profile. The mean distances between
+all pairs of backbone $\alpha$-carbon atoms, averaged over every frame of the
+trajectory, were condensed into the profile
+\begin{equation}
+  \langle R_s \rangle = \frac{1}{N-s} \sum_{i=1}^{N-s}
+                        \langle | \mathbf{r}_{i+s} - \mathbf{r}_{i} | \rangle ,
+  \label{eq:internal_scaling}
+\end{equation}
+where $N$ is the number of residues, $\mathbf{r}_i$ the position of the
+$\alpha$-carbon atom of residue $i$, $s = |i-j|$ the separation of two residues
+along the sequence, the inner average is taken over the trajectory and the
+outer one over all residue pairs with the same separation. For a homopolymer
+this profile follows the power law
+\begin{equation}
+  \langle R_s \rangle = b\, s^{\nu} ,
+  \label{eq:flory}
+\end{equation}
+where the Flory exponent $\nu$ takes the values $1/3$ for a collapsed globule,
+$1/2$ for a chain at theta conditions and $\approx 0.588$ for a self-avoiding
+walk in a good solvent~\cite{zhou04,hofman12}. The exponent $\nu$ and the
+prefactor $b$ were determined by a linear least-squares fit of
+$\ln \langle R_s \rangle$ against $\ln s$ over $5 \leq s \leq N-1$. Separations
+below $s = 5$ were left out of the fit because local backbone stiffness and
+secondary structure, rather than the global dimensions of the chain, determine
+the distances there. The coefficient of determination $R^2$ of the fit is
+reported together with each exponent, and a second fit restricted to
+$s \leq N/2$, where more residue pairs contribute to each separation, is stored
+alongside it.
+
+A chain that is broken across the periodic boundaries gives a meaningless,
+often negative exponent. Every ensemble was therefore gated on the mean
+distance between consecutive $\alpha$-carbon atoms, $\langle R_1 \rangle$,
+which has to fall within $3.8 \pm 0.3$ Å; ensembles outside this window are
+flagged in the databank and excluded from the analysis. Trajectories were made
+whole and centered with \textit{gmx trjconv} in the Gromacs
+package~\cite{gromacs2024} before the distance maps were calculated with
+MDAnalysis~\cite{gowers16}, as described above for the other analyses.
+
+Ensembles were grouped by their exponent into compact ($\nu < 0.45$),
+intermediate ($0.45 \leq \nu \leq 0.55$) and expanded ($\nu > 0.55$); MobiDB
+applies a similar division with thresholds of 0.475 and 0.55~\cite{piovesan25}.
+The exponent only summarizes an ensemble that actually follows
+Eq.~\ref{eq:flory}. Folded and partially folded proteins, and disordered
+chains with persistent long-range contacts, give profiles that level off
+instead of scaling; these are identified by a low $R^2$ and fall without
+exception into the compact group, where $\nu$ should be read as an indication
+that the chain is not expanded rather than as a measured scaling exponent.
+
+The mean distance maps and the exponents are calculated for every databank
+entry by \texttt{Scripts/AnalyzeDatabank/calcProperties.py} and stored with the
+simulation as \texttt{Distance\_map.csv} and \texttt{flory\_scaling.yaml}. The
+exponents of all entries are collected into a single table by
+\texttt{Scripts/AnalyzeDatabank/flory\_scaling.py}, which refits the stored
+distance maps, so that the analysis can be repeated with a different fitting
+range without access to the trajectories.
+
+\subsection{Classification of unfolded proteins}
+
+Each unfolded simulation was classified from its backbone orientational
+correlation map, defined above, resolved along the sequence rather than
+averaged over the whole chain, so that a protein whose regions behave
+differently is not reduced to a single average.
+
+\textbf{C} random coil (local persistence length \SI{6.1}{\angstrom}, exponential decay,
+    negligible coupling beyond the window), \textbf{B} back-folded coil
+    (\SI{6.7}{\angstrom}, the same local decay but anticorrelated with distant parts of the
+    chain), \textbf{E} stiff or extended (\SI{15.8}{\angstrom}), and \textbf{H} helical
+    (\SI{1.6}{\angstrom}, $C_i(s)$ oscillating with the helical period). The state sequence is
+    median-filtered over five positions and runs shorter than six are merged, giving contiguous
+    \emph{blocks}; the architecture string lists those blocks from N- to C-terminus, so
+    \texttt{CEC} is a stiff region between two coil regions. A chain is then described by its
+    \emph{dominant state} --- the state holding most positions, except that at least
+    \SI{15}{\percent} helical positions makes it helical --- and its \emph{layout}: one block
+    (uniform), two or three blocks, or a mosaic of four or more. Of the \num{349} unfolded
+    simulations, \num{328} are long enough to carry a window; the remaining \num{21} are
+    shorter than \num{21} bond vectors.
+    
+
+At every position $i$ a window of $\pm 10$ consecutive bond vectors, clipped
+at the chain ends, defines a local correlation function $C_i(s)$ as the mean
+of $\langle \boldsymbol{n}_{j} \cdot \boldsymbol{n}_{j+s} \rangle$ over the
+pairs inside the window, for separations $s \leq 10$. Six descriptors were
+taken from each window: a local persistence length $L_p$ from
+$C_i(s) = \exp(-sb/L_p)$ with $b = 3.8$ Å, fitted through the leading
+separations where $C_i(s) > 0.1$ and from $s = 1$ alone when $C_i(1)$ already
+falls below that; the root-mean-square deviation of $C_i(s)$ from that
+exponential; the minimum of $C_i(s)$; its total upward movement, denoted rise; and the mean
+of $|\langle \boldsymbol{n}_{i} \cdot \boldsymbol{n}_{j} \rangle|$ and of
+$\langle \boldsymbol{n}_{i} \cdot \boldsymbol{n}_{j} \rangle$ over
+$|i-j| \geq 10$. The last two are the only non-local descriptors and are what
+separates a coil that is orientationally isolated from one that folds back
+onto itself.
+
+The persistence length, the rise and the mean absolute long-range
+correlation were replaced by $\ln L_p$, $\ln(1+\mathrm{rise})$ and the
+logarithm of the mean absolute correlation, the remaining three descriptors
+were left as they are, and all six were standardized and clustered by $k$-means over all positions of all
+simulations, each position weighted by the inverse of its chain length so that
+long chains do not dominate the result. Four states were retained. Because
+$k$-means labels carry no order, the states were identified by their centres
+rather than by label: the shortest local persistence length is the helical
+state ($1.6$ Å, where consecutive bond vectors subtend about $95^{\circ}$ so
+that $C_i(s)$ oscillates with the helical period instead of decaying), the
+longest is the extended state ($15.8$ Å), and of the two remaining coil-like
+states the one with the weaker long-range coupling is the random coil
+reference ($6.1$ Å, against $6.7$ Å for the back-folded coil).
+
+The resulting state sequence of each chain was median filtered over five
+positions, and runs shorter than six positions were merged into their longer
+neighbour until none remained, leaving contiguous blocks. Each simulation is
+then described by two independent factors: the dominant state, that is the
+state holding the largest share of positions, except that at least 15\% of
+helical positions makes a chain helical because a helix is a qualitative
+rather than a majority feature; and the layout, which is uniform for a single
+block, two or three regions, or mosaic for four or more. Of the 349 unfolded
+simulations, the 328 that are at least 21 bond vectors long carry a window and
+were classified, giving 28586 window positions in total; the remaining 21 are
+too short.
+
+Both factors are deterministic functions of the block decomposition. An
+unsupervised Ward clustering of the same chain-level descriptors was examined
+as an alternative but not used: while the local states are reproducible to
+within a few positions in 28586 across random seeds, a five-cluster cut of the
+chain-level space moved 15 to 20 simulations between clusters from one seed to
+the next. The classification is implemented in
+\texttt{scripts/local\_state\_clustering\_unfolded.ipynb}, which reads the
+stored \texttt{Backbone\_correlations.csv} of every entry and writes the
+per-simulation classes and the per-position states as tables.
 
 %Adding notes to tables can be complicated.  Perhaps the easiest
 %method is to generate these using the basic
@@ -443,16 +752,7 @@ where \( I_{\text{sim}}(q) \) and \( I_{\text{exp}}(q) \) are the simulated and 
 %% environment, which will make the correct section or running title.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{acknowledgement}
-
-Please use ``The authors thank \ldots'' rather than ``The
-authors would like to thank \ldots''.
-
-The author thanks Mats Dahlgren for version one of \textsf{achemso},
-and Donald Arseneau for the code taken from \textsf{cite} to move
-citations after punctuation. Many users have provided feedback on the
-class, which is reflected in all of the different demonstrations
-shown in this document.
-
+We acknowledge CSC -- IT Center for Science for computational resources. We acknowledge the Research Council of Finland (grant nos. 315596 \& 356568) and OSCARS, an Horizon Europe grant (GA number 101129751) led by the five Science Clusters: ENVRI, ESCAPE, LS RI, PaNOSC, SSHOC, for funding.
 \end{acknowledgement}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -461,9 +761,10 @@ shown in this document.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{suppinfo}
 
-This will usually read something like: ``Experimental procedures and
-characterization data for all new compounds. The class will
-automatically add a sentence pointing to the information on-line:
+Conformational ensembles, backbone orientational correlation maps, chemical
+shift and spin relaxation quality maps, and SAXS intensities of the lowest
+ranking simulations of the proteins shown in
+Fig.~\ref{fig:best_ensemble_examples} (Fig.~\ref{fig:worst_ensemble_examples}).
 
 \end{suppinfo}
 
@@ -472,6 +773,6 @@ automatically add a sentence pointing to the information on-line:
 %% Notice that the class file automatically sets \bibliographystyle
 %% and also names the section correctly.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\bibliography{achemso-bib}
+\bibliography{acs-achemso}
 
 \end{document}
